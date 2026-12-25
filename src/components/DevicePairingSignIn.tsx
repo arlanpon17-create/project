@@ -58,6 +58,11 @@ export default function DevicePairingSignIn({ code, onCancel, onDone }: Props) {
     onDone();
   }
 
+  async function cancelPairing() {
+    await supabase.functions.invoke('device-pairing', { body: { action: 'cancel-request', code } });
+    onCancel();
+  }
+
   return <div className="device-pair-signin" role="dialog" aria-modal="true" aria-labelledby="device-pair-title">
     <div>
       <QrCode size={28} />
@@ -68,7 +73,7 @@ export default function DevicePairingSignIn({ code, onCancel, onDone }: Props) {
         <input id="device-verification-code" value={verificationCode} onChange={(event) => setVerificationCode(event.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required />
         <button type="submit" disabled={verificationCode.length !== 6 || checking}>{checking ? 'Checking…' : 'Verify and sign in'}</button>
       </form>}
-      <button type="button" onClick={onCancel}>Cancel</button>
+      <button type="button" onClick={() => void cancelPairing()}>Cancel</button>
     </div>
   </div>;
 }
