@@ -2609,10 +2609,10 @@ export default function App() {
         try {
           const scannedUrl = new URL(value);
           const scannedCode = scannedUrl.origin === window.location.origin ? scannedUrl.searchParams.get('pair-device') : null;
-          if (!scannedCode) { setAuthMessage('That QR code is not an Arlangame device pairing code.'); return; }
+          if (!scannedCode) { setShowQrScanner(false); setAuthMessage('That QR code is not an Arlangame device pairing code.'); return; }
           setShowQrScanner(false);
           setPairingCode(scannedCode);
-        } catch { setAuthMessage('That QR code is not a valid pairing link.'); }
+        } catch { setShowQrScanner(false); setAuthMessage('That QR code is not a valid pairing link.'); }
       }} />}
       {oauthUserId && <LoginVerificationInbox userId={oauthUserId} />}
       {showWelcomeScreen && (

@@ -14,14 +14,14 @@ export default function QrCodeScanner({ onScan, onClose }: Props) {
     void import('@zxing/browser').then(({ BrowserQRCodeReader }) => {
       if (!active || !videoRef.current) return;
       const reader = new BrowserQRCodeReader();
-      return reader.decodeFromVideoDevice(undefined, videoRef.current, (result, scanError, controls) => {
+      return reader.decodeFromConstraints({ audio: false, video: { facingMode: { ideal: 'environment' } } }, videoRef.current, (result, scanError, controls) => {
         stopScanner = () => controls.stop();
         if (result && active) {
           active = false;
           controls.stop();
           onScanRef.current(result.getText());
-        } else if (scanError && scanError.name === 'NotAllowedError' && active) {
-          setError('Camera access is blocked. Allow camera access in your browser settings and try again.');
+        } else if (scanError && active && scanError.name !== 'NotFoundException' && scanError.name !== 'ChecksumException' && scanError.name !== 'FormatException') {
+          setError('Camera scan problem. Keep the QR code bright, steady, and fully inside the camera view.');
         }
       });
     }).catch(() => {
