@@ -40,6 +40,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { Session } from '@supabase/supabase-js';
 import DeviceSyncPanel from './components/DeviceSyncPanel';
 import DevicePairingSignIn from './components/DevicePairingSignIn';
+import QrCodeScanner from './components/QrCodeScanner';
 import LoginVerificationInbox from './components/LoginVerificationInbox';
 import { loadCloudPlayerState, saveCloudPlayerState } from './lib/playerCloudState';
 import AITutor from './components/AITutor';
@@ -1681,6 +1682,7 @@ export default function App() {
   const [oauthUserId, setOauthUserId] = useState(() => localStorage.getItem(oauthPlayerKey) || '');
   const [cloudReadyUserId, setCloudReadyUserId] = useState('');
   const [pairingCode, setPairingCode] = useState(() => new URL(window.location.href).searchParams.get('pair-device') || '');
+  const [showQrScanner, setShowQrScanner] = useState(false);
   const [selectedLessonPack, setSelectedLessonPack] = useState<LessonPackId | null>(null);
   const [selectedLessonAlbum, setSelectedLessonAlbum] = useState<LessonAlbumId>('topics');
   const [selectedLessonQuests, setSelectedLessonQuests] = useState<Quest[] | null>(null);
@@ -2603,6 +2605,15 @@ export default function App() {
     <main className="game-shell">
       <BackgroundMusic enabled={Boolean(settings.music)} />
       {pairingCode && <DevicePairingSignIn code={pairingCode} onCancel={() => setPairingCode('')} onDone={() => setPairingCode('')} />}
+      {showQrScanner && <QrCodeScanner onClose={() => setShowQrScanner(false)} onScan={(value) => {
+        try {
+          const scannedUrl = new URL(value);
+          const scannedCode = scannedUrl.origin === window.location.origin ? scannedUrl.searchParams.get('pair-device') : null;
+          if (!scannedCode) { setAuthMessage('That QR code is not an Arlangame device pairing code.'); return; }
+          setShowQrScanner(false);
+          setPairingCode(scannedCode);
+        } catch { setAuthMessage('That QR code is not a valid pairing link.'); }
+      }} />}
       {oauthUserId && <LoginVerificationInbox userId={oauthUserId} />}
       {showWelcomeScreen && (
         <button className="welcome-screen" type="button" onClick={() => setShowWelcomeScreen(false)}>
@@ -3024,6 +3035,7 @@ export default function App() {
                 <li>Approve the request on the signed-in device.</li>
               </ol>
               <p>After scanning, this page will finish signing you in automatically.</p>
+              <button type="button" onClick={() => setShowQrScanner(true)}>Scan with this app’s camera</button>
             </div>}
             <p className="auth-divider">or use a local player profile</p>
             <form className="auth-form" onSubmit={handleLogin}>
@@ -3073,6 +3085,7 @@ export default function App() {
                 <li>Approve the request on the signed-in device.</li>
               </ol>
               <p>After scanning, this page will finish signing you in automatically.</p>
+              <button type="button" onClick={() => setShowQrScanner(true)}>Scan with this app’s camera</button>
             </div>}
             <p className="auth-divider">{t('createLocalProfile')}</p>
             <form className="auth-form" onSubmit={handleRegister}>
