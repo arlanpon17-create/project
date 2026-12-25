@@ -53,12 +53,12 @@ export default function DeviceSyncPanel({ userId, onSignIn }: { userId?: string;
   }, [code, status, userId]);
   async function createPairing() {
     const { data, error: invokeError } = await supabase.functions.invoke('device-pairing', { body: { action: 'create' } });
-    if (invokeError || !data?.code) { setError(invokeError?.message ?? 'Could not create a QR code.'); setStatus('error'); return; }
+    if (invokeError || !data?.code) { setError(data?.error ?? invokeError?.message ?? 'Could not create a QR code.'); setStatus('error'); return; }
     setCode(data.code); setStatus('waiting'); setError('');
   }
   async function approve() {
     const { data, error: invokeError } = await supabase.functions.invoke('device-pairing', { body: { action: 'approve', code } });
-    if (invokeError) { setError(invokeError.message); setStatus('error'); return; }
+    if (invokeError) { setError(data?.error ?? invokeError.message); setStatus('error'); return; }
     setStatus('approved');
     setVerificationCode(data?.verification_code ?? '');
   }
