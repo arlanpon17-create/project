@@ -10,8 +10,12 @@ async function getFunctionErrorMessage(error: Error | null, response: { error?: 
   if (response?.error) return response.error;
   if (error instanceof FunctionsHttpError) {
     try {
-      const body = await error.context.json() as { error?: string };
-      if (body.error) return body.error;
+      const responseBody = await (error.context as Response).clone().text();
+      try {
+        const body = JSON.parse(responseBody) as { error?: string; message?: string };
+        if (body.error || body.message) return body.error ?? body.message ?? '';
+      } catch { /* Show plain text responses below. */ }
+      if (responseBody.trim()) return responseBody.slice(0, 300);
     } catch { /* Keep the generic message when the response has no JSON body. */ }
   }
   return error?.message ?? 'The request failed. Please try again.';
