@@ -1,0 +1,72 @@
+import { useEffect, useState } from 'react';
+import { Check, Copy, Laptop, QrCode, Smartphone, X } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
+import { supabase } from '../lib/supabase';
+
+type Device = { device_id: string; device_name: string; last_seen: string };
+type PairStatus = 'idle' | 'waiting' | 'requested' | 'approved' | 'error';
+const deviceIdKey = 'language-quest-device-id';
+function getDeviceId() {
+  let id = localStorage.getItem(deviceIdKey);
+  if (!id) { id = crypto.randomUUID(); localStorage.setItem(deviceIdKey, id); }
+  return id;
+}
+export default function DeviceSyncPanel({ userId, onSignIn }: { userId?: string; onSignIn: () => void }) {
+  const [devices, setDevices] = useState<Device[]>([]);
+  const [code, setCode] = useState('');
+  const [status, setStatus] = useState<PairStatus>('idle');
+  const [error, setError] = useState('');
+  const currentId = getDeviceId();
+  async function refreshDevices() {
+    if (!userId) return;
+    const { data } = await supabase.from('account_devices').select('device_id,device_name,last_seen').eq('user_id', userId).order('last_seen', { ascending: false });
+    setDevices((data ?? []) as Device[]);
+  }
+  useEffect(() => { void refreshDevices(); }, [userId]);
+  useEffect(() => {
+    if (!userId) return;
+    const timer = window.setInterval(() => { void refreshDevices(); }, 10000);
+    return () => window.clearInterval(timer);
+  }, [userId]);
+  useEffect(() => {
+    if (!code || !userId || status === 'approved' || status === 'error') return;
+    const timer = window.setInterval(async () => {
+      const { data, error: invokeError } = await supabase.functions.invoke('device-pairing', { body: { action: 'watch', code } });
+      if (invokeError) { setError('Pairing code expired. Create a new QR code.'); setStatus('error'); return; }
+      if (data?.status === 'requested') setStatus('requested');
+      if (data?.status === 'approved') setStatus('approved');
+      if (data?.status === 'cancelled' || data?.status === 'consumed') setStatus('idle');
+    }, 1600);
+    return () => window.clearInterval(timer);
+  }, [code, status, userId]);
+  async function createPairing() {
+    const { data, error: invokeError } = await supabase.functions.invoke('device-pairing', { body: { action: 'create' } });
+    if (invokeError || !data?.code) { setError(invokeError?.message ?? 'Could not create a QR code.'); setStatus('error'); return; }
+    setCode(data.code); setStatus('waiting'); setError('');
+  }
+  async function approve() {
+    const { error: invokeError } = await supabase.functions.invoke('device-pairing', { body: { action: 'approve', code } });
+    if (invokeError) { setError(invokeError.message); setStatus('error'); return; }
+    setStatus('approved');
+  }
+  async function cancel() {
+    if (code) await supabase.functions.invoke('device-pairing', { body: { action: 'cancel', code } });
+    setCode(''); setStatus('idle');
+  }
+  const pairUrl = new URL(window.location.origin);
+  pairUrl.searchParams.set('pair-device', code);
+  return <section className="device-sync-panel" aria-label="Account devices and sync">
+    <div className="device-sync-copy"><QrCode size={22} aria-hidden="true" /><div><strong>Sync your account</strong><p>Progress, lessons, and design sync with your signed-in account.</p></div></div>
+    {!userId ? <button type="button" onClick={onSignIn}>Sign in to manage devices</button> : <>
+      <div className="device-session-list"><h3>Signed-in devices</h3>{devices.map((device) => <div className="device-session" key={device.device_id}><span>{device.device_id === currentId ? <Laptop size={18} /> : <Smartphone size={18} />}</span><div><strong>{device.device_name}{device.device_id === currentId ? ' · This device' : ''}</strong><small>{Date.now() - Date.parse(device.last_seen) < 90000 ? 'Active now' : 'Last active ' + new Date(device.last_seen).toLocaleString()}</small></div></div>)}{devices.length === 0 && <p>No other devices have signed in yet.</p>}</div>
+      {status === 'idle' || status === 'error' ? <button type="button" onClick={() => void createPairing()}><QrCode size={17} /> Add another device</button> : <div className="device-pair-flow">
+        {status === 'waiting' && <><QRCodeSVG value={pairUrl.toString()} size={168} level="M" includeMargin /><p>Scan this with the new device’s camera. Keep this screen open.</p><button type="button" onClick={() => void navigator.clipboard?.writeText(pairUrl.toString())}><Copy size={16} /> Copy link</button></>}
+        {status === 'requested' && <><p>A device scanned the code. Approve its sign-in?</p><button type="button" onClick={() => void approve()}><Check size={16} /> Approve device</button></>}
+        {status === 'approved' && <p><Check size={17} /> Sign-in approved. The new device is connecting…</p>}
+        <button type="button" aria-label="Cancel device pairing" onClick={() => void cancel()}><X size={16} /> Cancel</button>
+      </div>}
+      {error && <p role="alert">{error}</p>}
+      <button type="button" onClick={() => void refreshDevices()}>Refresh device list</button>
+    </>}
+  </section>;
+}

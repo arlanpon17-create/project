@@ -1,26 +1,38 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BookOpen, Globe2, History, RotateCcw, UserRound, Users } from 'lucide-react';
 import ChessGame from './ChessGame';
 import ChessLessons from './ChessLessons';
 import ChessTrainer from './ChessTrainer';
 import ChessHistory from './ChessHistory';
+import ChessThemePicker from './ChessThemePicker';
 import OnlineChess from './OnlineChess';
 import type { ChessBotDifficulty } from '../lib/chessBot';
+import { loadChessElo } from '../lib/chessElo';
+import { loadCloudChessElo } from '../lib/playerCloudState';
 
 type CourseView = 'home' | 'study' | 'trainer' | 'play' | 'online' | 'history';
 type GameMode = 'trainer' | 'local';
 
-export default function ChessCourse({ displayName, accountId }: { displayName: string; accountId?: string }) {
+export default function ChessCourse({ displayName, accountId, onDailyActivity }: { displayName: string; accountId?: string; onDailyActivity: () => void }) {
   const [courseView, setCourseView] = useState<CourseView>('home');
   const [gameMode, setGameMode] = useState<GameMode>('trainer');
   const [botDifficulty, setBotDifficulty] = useState<ChessBotDifficulty>('medium');
+  const [elo, setElo] = useState(() => loadChessElo(accountId ? 'account-' + accountId : 'guest-' + displayName));
+
+  useEffect(() => {
+    if (!accountId) return;
+    let active = true;
+    void loadCloudChessElo(accountId).then((rating) => { if (active && rating !== null) setElo(rating); }).catch(() => undefined);
+    return () => { active = false; };
+  }, [accountId]);
 
   return (
     <section className="menu-panel chess-course" aria-label="Chess course">
       <div className="chess-course-topline">
-        <div><p className="eyebrow">New course</p><h2>Chess Academy</h2></div>
+        <div><p className="eyebrow">New course</p><h2>Chess Academy</h2><p className="chess-course-rating">Your rating <strong>{elo} ELO</strong></p></div>
         {courseView !== 'home' && <button className="secondary" type="button" onClick={() => setCourseView('home')}><RotateCcw aria-hidden="true" size={16} /> Course menu</button>}
       </div>
+      <ChessThemePicker userId={accountId} />
       {courseView === 'home' && (
         <div className="chess-choice-grid">
           <button className="chess-choice" type="button" onClick={() => setCourseView('study')}>
@@ -40,10 +52,10 @@ export default function ChessCourse({ displayName, accountId }: { displayName: s
           </button>
         </div>
       )}
-      {courseView === 'study' && <ChessLessons onStartTrainer={() => setCourseView('trainer')} />}
+      {courseView === 'study' && <ChessLessons userId={accountId} onStartTrainer={() => setCourseView('trainer')} />}
       {courseView === 'trainer' && <ChessTrainer />}
       {courseView === 'history' && <ChessHistory />}
-      {courseView === 'online' && <OnlineChess displayName={displayName} accountId={accountId} />}
+      {courseView === 'online' && <OnlineChess displayName={displayName} accountId={accountId} onDailyActivity={onDailyActivity} onEloChange={setElo} />}
       {courseView === 'play' && (
         <>
           <div className="chess-mode-picker" role="group" aria-label="Choose opponent">
@@ -62,7 +74,7 @@ export default function ChessCourse({ displayName, accountId }: { displayName: s
               </button>
             ))}
           </div>}
-          <ChessGame key={gameMode} mode={gameMode} botDifficulty={botDifficulty} />
+          <ChessGame key={gameMode} mode={gameMode} botDifficulty={botDifficulty} onGameOver={onDailyActivity} />
         </>
       )}
     </section>

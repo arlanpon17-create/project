@@ -37,6 +37,9 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { Session } from '@supabase/supabase-js';
+import DeviceSyncPanel from './components/DeviceSyncPanel';
+import DevicePairingSignIn from './components/DevicePairingSignIn';
+import { loadCloudPlayerState, saveCloudPlayerState } from './lib/playerCloudState';
 import AITutor from './components/AITutor';
 import BackgroundMusic from './components/BackgroundMusic';
 import DailyReward from './components/DailyReward';
@@ -1664,6 +1667,8 @@ export default function App() {
   const [showTutorial, setShowTutorial] = useState(() => localStorage.getItem(tutorialSeenKey) !== 'true');
   const [playerName, setPlayerName] = useState(() => localStorage.getItem('language-quest-player') || '');
   const [oauthUserId, setOauthUserId] = useState(() => localStorage.getItem(oauthPlayerKey) || '');
+  const [cloudReadyUserId, setCloudReadyUserId] = useState('');
+  const [pairingCode, setPairingCode] = useState(() => new URL(window.location.href).searchParams.get('pair-device') || '');
   const [selectedLessonPack, setSelectedLessonPack] = useState<LessonPackId | null>(null);
   const [selectedLessonAlbum, setSelectedLessonAlbum] = useState<LessonAlbumId>('topics');
   const [selectedLessonQuests, setSelectedLessonQuests] = useState<Quest[] | null>(null);
@@ -1828,46 +1833,84 @@ export default function App() {
   }, [interfaceLanguage]);
 
   useEffect(() => {
-    function applyOAuthSession(session: Session | null) {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('device-login') !== 'google') return;
+    url.searchParams.delete('device-login');
+    window.history.replaceState({}, '', url);
+    void supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin } });
+  }, []);
+
+  useEffect(() => {
+    let latestSession = 0;
+    async function applyOAuthSession(session: Session | null) {
+      const sessionRequest = ++latestSession;
       if (!session) {
         setOauthUserId('');
+        setCloudReadyUserId('');
         localStorage.removeItem(oauthPlayerKey);
         return;
       }
 
+      const userId = session.user.id;
+      setCloudReadyUserId('');
       const metadata = session.user.user_metadata;
-      const displayName =
-        getProfileText(metadata.full_name) ||
-        getProfileText(metadata.name) ||
-        session.user.email ||
-        'OAuth player';
+      const displayName = getProfileText(metadata.full_name) || getProfileText(metadata.name) || session.user.email || 'OAuth player';
       const providerAvatar = getProfileText(metadata.avatar_url) || getProfileText(metadata.picture);
-      const savedAvatar = localStorage.getItem(getOAuthAvatarKey(session.user.id)) || '';
+      const savedAvatar = localStorage.getItem(getOAuthAvatarKey(userId)) || '';
       const nextAvatar = savedAvatar || providerAvatar;
-
-      setOauthUserId(session.user.id);
+      setOauthUserId(userId);
       setPlayerName(displayName);
-      setProfileImageUrl(nextAvatar);
-      localStorage.setItem(oauthPlayerKey, session.user.id);
+      localStorage.setItem(oauthPlayerKey, userId);
       localStorage.setItem('language-quest-player', displayName);
-      if (nextAvatar) {
-        localStorage.setItem(getOAuthAvatarKey(session.user.id), nextAvatar);
+      try {
+        const cloudState = await loadCloudPlayerState<PlayerProgress, PlayerSettings>(userId);
+        if (sessionRequest !== latestSession) return;
+        if (cloudState) {
+          applyProgress(cloudState.progress, normalizeSettings(cloudState.settings));
+          localStorage.setItem('language-quest-design', JSON.stringify(cloudState.app_design ?? {}));
+          localStorage.setItem('language-quest-chess-design', JSON.stringify(cloudState.chess_design ?? {}));
+          localStorage.setItem('language-quest-chess-lessons', JSON.stringify(cloudState.chess_lesson_ids ?? []));
+          const avatar = cloudState.profile_image_url || nextAvatar;
+          setProfileImageUrl(avatar);
+          if (avatar) localStorage.setItem(getOAuthAvatarKey(userId), avatar);
+        } else {
+          setProfileImageUrl(nextAvatar);
+          applyProgress(readOAuthProgress(userId), normalizeSettings(readJson(getOAuthSettingsKey(userId), defaultSettings)));
+        }
+      } catch {
+        if (sessionRequest !== latestSession) return;
+        setProfileImageUrl(nextAvatar);
+        applyProgress(readOAuthProgress(userId), normalizeSettings(readJson(getOAuthSettingsKey(userId), defaultSettings)));
+        setAuthMessage('Cloud sync is unavailable right now. Your progress is saved on this device.');
       }
-      applyProgress(readOAuthProgress(session.user.id), normalizeSettings(readJson(getOAuthSettingsKey(session.user.id), defaultSettings)));
-      setAuthMessage('');
+      setCloudReadyUserId(userId);
       setView('quest');
     }
 
-    supabase.auth.getSession().then(({ data }) => {
-      applyOAuthSession(data.session);
-    });
-
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      applyOAuthSession(session);
-    });
-
+    supabase.auth.getSession().then(({ data }) => { void applyOAuthSession(data.session); });
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => { void applyOAuthSession(session); });
     return () => data.subscription.unsubscribe();
   }, []);
+
+  useEffect(() => {
+    if (!oauthUserId) return;
+    const key = 'language-quest-device-id';
+    let deviceId = localStorage.getItem(key);
+    if (!deviceId) { deviceId = crypto.randomUUID(); localStorage.setItem(key, deviceId); }
+    const name = (/iPad|Tablet/i.test(navigator.userAgent) ? 'Tablet' : /Mobi|Android/i.test(navigator.userAgent) ? 'Phone' : 'Computer') + ' · ' + (navigator.platform || 'Web browser');
+    const heartbeat = () => { void supabase.from('account_devices').upsert({ user_id: oauthUserId, device_id: deviceId, device_name: name, last_seen: new Date().toISOString() }, { onConflict: 'user_id,device_id' }); };
+    heartbeat();
+    const timer = window.setInterval(heartbeat, 30000);
+    document.addEventListener('visibilitychange', heartbeat);
+    return () => { window.clearInterval(timer); document.removeEventListener('visibilitychange', heartbeat); };
+  }, [oauthUserId]);
+
+  useEffect(() => {
+    if (!pairingCode) return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete('pair-device');
+    window.history.replaceState({}, '', url);
+  }, [pairingCode]);
 
   useEffect(() => {
     const safeQuestIndex = Math.min(questIndex, activeQuests.length);
@@ -1896,7 +1939,13 @@ export default function App() {
       localStorage.setItem(getOAuthAvatarKey(oauthUserId), profileImageUrl);
       localStorage.setItem(oauthPlayerKey, oauthUserId);
       localStorage.setItem('language-quest-player', playerName);
-      return;
+      if (cloudReadyUserId !== oauthUserId) return;
+      const timeoutId = window.setTimeout(() => {
+        void saveCloudPlayerState(oauthUserId, { progress, settings, profile_image_url: profileImageUrl }).catch(() => {
+          setAuthMessage('Cloud sync failed. Your progress is still saved on this device.');
+        });
+      }, 500);
+      return () => window.clearTimeout(timeoutId);
     }
 
     if (playerName) {
@@ -1912,7 +1961,7 @@ export default function App() {
     localStorage.removeItem('language-quest-player');
     localStorage.setItem(guestProgressKey, JSON.stringify(progress));
     localStorage.setItem(guestSettingsKey, JSON.stringify(settings));
-  }, [activeQuests.length, chestOpened, city, country, diamonds, heartRefillAt, hearts, lastDailyLessonDate, oauthUserId, playerName, profileImageUrl, questIndex, rarityChests, score, selectedLanguage, settings, shopChests, streak, streakFreezes, streakShieldUntil, xp]);
+  }, [activeQuests.length, chestOpened, city, cloudReadyUserId, country, diamonds, heartRefillAt, hearts, lastDailyLessonDate, oauthUserId, playerName, profileImageUrl, questIndex, rarityChests, score, selectedLanguage, settings, shopChests, streak, streakFreezes, streakShieldUntil, xp]);
 
   useEffect(() => {
     if (questIndex > activeQuests.length) {
@@ -2121,11 +2170,12 @@ export default function App() {
     });
   }
 
-  function completeDailyLesson() {
+  function recordDailyActivity(activityLabel: string) {
     const today = getLocalDateKey();
     if (lastDailyLessonDate === today) {
       persistProgress(getCurrentProgress());
-      setRewardAnimation('Lesson complete');
+      setStreakAnimation(`${streak} ${streak === 1 ? 'day' : 'days'} streak`);
+      setRewardAnimation(`${activityLabel} · streak saved for today`);
       return;
     }
 
@@ -2138,8 +2188,12 @@ export default function App() {
     setStreak(nextProgress.streak);
     setLastDailyLessonDate(today);
     persistProgress(nextProgress);
-    setStreakAnimation(`${nextProgress.streak} day streak`);
-    setRewardAnimation('Daily lesson complete +1 streak');
+    setStreakAnimation(`${nextProgress.streak} ${nextProgress.streak === 1 ? 'day' : 'days'} streak`);
+    setRewardAnimation(`${activityLabel} +1 streak`);
+  }
+
+  function completeDailyLesson() {
+    recordDailyActivity('Daily lesson complete');
   }
 
   function claimLocalDailyReward(reward: { xp: number; diamonds: number }) {
@@ -2516,6 +2570,7 @@ export default function App() {
   return (
     <main className="game-shell">
       <BackgroundMusic enabled={Boolean(settings.music)} />
+      {pairingCode && <DevicePairingSignIn code={pairingCode} onCancel={() => setPairingCode('')} onDone={() => setPairingCode('')} />}
       {showWelcomeScreen && (
         <button className="welcome-screen" type="button" onClick={() => setShowWelcomeScreen(false)}>
           <span className="eyebrow">{t('languageQuest')}</span>
@@ -2563,7 +2618,7 @@ export default function App() {
       )}
       {streakAnimation && (
         <div className="streak-pop" role="status" aria-live="polite">
-          <Flame aria-hidden="true" size={34} strokeWidth={2.4} />
+          <Flame className="streak-pop-flame" aria-hidden="true" size={34} strokeWidth={2.4} />
           <strong>{streakAnimation}</strong>
           <span>Keep going</span>
         </div>
@@ -2724,7 +2779,7 @@ export default function App() {
           </section>
         )}
 
-        {view === 'chess' && <ChessCourse displayName={playerName || 'Guest'} accountId={oauthUserId} />}
+        {view === 'chess' && <ChessCourse displayName={playerName || 'Guest'} accountId={oauthUserId} onDailyActivity={() => recordDailyActivity('Chess game complete')} />}
         {view === 'community' && <CommunityPage userId={oauthUserId} displayName={playerName || 'Player'} avatarUrl={profileImageUrl} onSignIn={() => void signInWithGoogle()} onAvatarChanged={(url) => {
           setProfileImageUrl(url);
           if (oauthUserId) localStorage.setItem(getOAuthAvatarKey(oauthUserId), url);
@@ -3122,10 +3177,11 @@ export default function App() {
                 </form>
               )}
 
+              <DeviceSyncPanel userId={oauthUserId || undefined} onSignIn={() => void signInWithGoogle()} />
               {authMessage && <p className="feedback">{authMessage}</p>}
             </div>
 
-            <DesignEditor />
+            <DesignEditor userId={oauthUserId || undefined} />
 
             <label className="toggle-row">
               <span>
@@ -3201,10 +3257,10 @@ export default function App() {
             <strong>{heartText}</strong>
             <small>{refillText}</small>
           </div>
-          <div>
+          <div className="streak-stat">
             <StatLabel icon={Flame}>Streak</StatLabel>
-            <strong>{streak}</strong>
-            <small>Freezes: {streakFreezes}</small>
+            <strong>{streak} {streak === 1 ? 'day' : 'days'}</strong>
+            <small>{lastDailyLessonDate === getLocalDateKey() ? 'Active today' : 'Complete a lesson or chess game'}</small>
           </div>
           <div>
             <StatLabel icon={Sparkles}>XP</StatLabel>
@@ -3269,7 +3325,8 @@ export default function App() {
         </div>
 
         {isComplete ? (
-          <div className="victory">
+          <div className={isLessonRun ? 'victory victory--lesson' : 'victory'}>
+            {isLessonRun && <div className="lesson-finale-art" aria-hidden="true"><Sparkles /><Trophy /><Sparkles /></div>}
             <p className="eyebrow">{isLessonRun ? 'Lesson complete' : 'Quest complete'}</p>
             <h2>{isLessonRun ? 'You finished the lesson.' : 'You cleared the trail.'}</h2>
             <p>

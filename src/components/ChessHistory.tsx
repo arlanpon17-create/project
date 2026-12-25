@@ -1,9 +1,6 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { loadChessRecords, type ChessRecord } from '../lib/chessRecords';
-
-function formatDate(value: string) {
-  return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
-}
+import ChessRecordAnalysis from './ChessRecordAnalysis';
 
 export default function ChessHistory() {
   const [records, setRecords] = useState<ChessRecord[]>([]);
@@ -16,18 +13,11 @@ export default function ChessHistory() {
   return (
     <section className="chess-history" aria-label="Chess game history">
       <h3>Game history & analysis</h3>
-      <p>Completed games show the result, captured piece points, and move record.</p>
+      <p>Open a game to review its moves, captures, checks, and pawn promotions.</p>
       {error && <p role="alert">{error}</p>}
       {!error && records.length === 0 && <p>Finish a game to see its analysis here.</p>}
       <div className="chess-history-list">
-        {records.map((record) => (
-          <article className="chess-history-card" key={record.id}>
-            <strong>{record.result}</strong>
-            <small>{formatDate(record.played_at)} · {record.mode} game</small>
-            <span>Capture points — White {record.white_points}, Black {record.black_points}</span>
-            <details><summary>Review moves</summary><p>{record.pgn || 'No moves recorded.'}</p></details>
-          </article>
-        ))}
+        {records.map((record) => <ChessRecordAnalysis key={record.id} record={record} />)}
       </div>
     </section>
   );

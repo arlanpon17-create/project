@@ -1,7 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, Check, MessageCircle, Mic, RotateCcw } from 'lucide-react';
 import SpeechPractice from './SpeechPractice';
-import VideoCallTrainer from './VideoCallTrainer';
 
 type Props = { languages: string[]; onTrainingComplete: () => void };
 type SituationId = 'greetings' | 'cafe' | 'school' | 'travel';
@@ -50,12 +49,12 @@ const phraseBank: Record<string, PhraseSet> = {
   German: simpleLesson('Hallo, ich heisse Alex.', 'HAH-loh ikh HAI-seh Alex', 'Ich mochte Wasser, bitte.', 'ikh MURKH-tuh VAH-ser BIT-tuh', 'Kannst du mir helfen?', 'kanst doo meer HEL-fen', 'Wo ist der Bahnhof?', 'voh ist der BAHN-hof'),
   Portuguese: simpleLesson('Ola, eu me chamo Alex.', 'oh-LAH, eh-oo mee SHAH-moo Alex', 'Eu quero agua, por favor.', 'eh-oo KEH-roh AH-gwah por fah-VOR', 'Voce pode me ajudar?', 'voh-SEH POH-jeh mee ah-joo-DAR', 'Onde fica a estacao?', 'ON-jee FEE-kah ah es-tah-SOW'),
   Italian: simpleLesson('Ciao, mi chiamo Alex.', 'chow, mee KYAH-moh Alex', 'Vorrei acqua, per favore.', 'vor-RAY AH-kwah per fah-VOH-reh', 'Puoi aiutarmi?', 'PWOY ah-yoo-TAR-mee', 'Dov e la stazione?', 'doh-VEH lah stah-TSYOH-neh'),
-  Russian: simpleLesson('Privet, menya zovut Alex.', 'pree-VYET, mee-NYA zah-VOOT Alex', 'Ya khochu vody, pozhaluysta.', 'yah khoh-CHOO vah-DY pah-ZHAH-loo-stah', 'Mozhesh pomoch mne?', 'MOH-zhesh pah-MOHCH mnye', 'Gde vokzal?', 'gdye vahg-ZAL'),
-  Kazakh: simpleLesson('Salem, menin atym Alex.', 'sah-LEM, meh-NEEN ah-TYM Alex', 'Magan su kerek, otinemin.', 'mah-GAHN soo keh-REK, oh-tee-neh-MEEN', 'Magan komektese alasyz ba?', 'mah-GAHN kuh-MEK-teh-seh ah-lah-SYZ bah', 'Beket qaida?', 'beh-KET kai-DAH'),
-  Japanese: simpleLesson('Konnichiwa, Alex desu.', 'kon-nee-chee-wah, Alex dess', 'Mizu o kudasai.', 'mee-zoo oh koo-dah-sai', 'Tetsudatte kuremasu ka?', 'teh-tsoo-dah-teh koo-reh-mah-soo kah', 'Eki wa doko desu ka?', 'eh-kee wah doh-koh dess kah'),
-  Chinese: simpleLesson('Ni hao, wo jiao Alex.', 'nee how, woh jyow Alex', 'Wo yao shui, xiexie.', 'woh yow shway, shyeh-shyeh', 'Ni neng bang wo ma?', 'nee nung bahng woh mah', 'Chezhan zai nali?', 'chuh-jahn dzai nah-lee'),
-  Korean: simpleLesson('Annyeonghaseyo, je ireumeun Alex imnida.', 'ahn-nyong-hah-seh-yoh, jee ee-ruh-mun Alex im-nee-dah', 'Mul juseyo.', 'mool joo-seh-yoh', 'Dowa jusil su innayo?', 'doh-wah joo-sheel soo een-nah-yoh', 'Yeogi eodi yeyo?', 'yoh-gee oh-dee yeh-yoh'),
-  Arabic: simpleLesson('Marhaba, ismi Alex.', 'mar-ha-bah, is-mee Alex', 'Ureed maa, min fadlak.', 'oo-reed maa, min fad-lak', 'Hal yumkinuka musa adati?', 'hal yoom-kee-noo-kah moo-sah-ah-dah-tee', 'Ayna al-mahatta?', 'ay-nah al-ma-hat-tah'),
+  Russian: simpleLesson('Привет, меня зовут Алекс.', 'pree-VYET, mee-NYA zah-VOOT Alex', 'Я хочу воды, пожалуйста.', 'yah khoh-CHOO vah-DY pah-ZHAH-loo-stah', 'Можешь мне помочь?', 'MOH-zhesh pah-MOHCH mnye', 'Где вокзал?', 'gdye vahg-ZAL'),
+  Kazakh: simpleLesson('Сәлем, менің атым Алекс.', 'sah-LEM, meh-NEEN ah-TYM Alex', 'Маған су беріңізші.', 'mah-GAHN soo keh-REK, oh-tee-neh-MEEN', 'Маған көмектесе аласыз ба?', 'mah-GAHN kuh-MEK-teh-seh ah-lah-SYZ bah', 'Бекет қайда?', 'beh-KET kai-DAH'),
+  Japanese: simpleLesson('こんにちは、アレックスです。', 'kon-nee-chee-wah, Alex dess', '水をください。', 'mee-zoo oh koo-dah-sai', '手伝ってくれますか？', 'teh-tsoo-dah-teh koo-reh-mah-soo kah', '駅はどこですか？', 'eh-kee wah doh-koh dess kah'),
+  Chinese: simpleLesson('你好，我叫亚历克斯。', 'nee how, woh jyow Alex', '请给我水，谢谢。', 'woh yow shway, shyeh-shyeh', '你能帮我吗？', 'nee nung bahng woh mah', '车站在哪里？', 'chuh-jahn dzai nah-lee'),
+  Korean: simpleLesson('안녕하세요, 제 이름은 알렉스예요.', 'ahn-nyong-hah-seh-yoh, jee ee-ruh-mun Alex im-nee-dah', '물 주세요.', 'mool joo-seh-yoh', '도와주실 수 있나요?', 'doh-wah joo-sheel soo een-nah-yoh', '역이 어디예요?', 'yoh-gee oh-dee yeh-yoh'),
+  Arabic: simpleLesson('مرحباً، اسمي أليكس.', 'mar-ha-bah, is-mee Alex', 'أريد ماءً من فضلك.', 'oo-reed maa, min fad-lak', 'هل يمكنك مساعدتي؟', 'hal yoom-kee-noo-kah moo-sah-ah-dah-tee', 'أين المحطة؟', 'ay-nah al-ma-hat-tah'),
 };
 const extraPracticePhrases: PhraseSet = {
   greetings: [phrase('How are you today?', 'hau ar yoo tuh-day', 'How are you today?', [['How', 'how'], ['are you', 'you feel'], ['today', 'today']]), phrase('I am happy to talk with you.', 'ai am hap-ee tuh tawk with yoo', 'I am happy to talk with you.', [['I am', 'I feel'], ['happy', 'good'], ['to talk', 'speak'], ['with you', 'with you']]), phrase('What do you like to do?', 'wut doo yoo laik tuh doo', 'What do you like to do?', [['What', 'question'], ['do you like', 'you enjoy'], ['to do', 'activity']])],
@@ -80,11 +79,23 @@ function getLesson(language: string, situation: SituationId) {
   return { ...lessonTitles[situation], phrases: [...phrases, ...extraPracticePhrases[situation]] };
 }
 export default function AITutor({ languages, onTrainingComplete }: Props) {
-  const tutorLanguages = languages.filter((item) => item !== 'All');
+  const tutorLanguages = languages.filter((item) => item !== 'All' && item in phraseBank);
   const [language, setLanguage] = useState(tutorLanguages[0] || 'English');
   const [situation, setSituation] = useState<SituationId>('greetings');
   const [completed, setCompleted] = useState<string[]>([]);
+  const completionAwarded = useRef(false);
   const lesson = useMemo(() => getLesson(language, situation), [language, situation]);
+
+  useEffect(() => {
+    setCompleted([]);
+    completionAwarded.current = false;
+  }, [language, situation]);
+
+  useEffect(() => {
+    if (completionAwarded.current || !lesson.phrases.every((item) => completed.includes(item.text))) return;
+    completionAwarded.current = true;
+    onTrainingComplete();
+  }, [completed, lesson.phrases, onTrainingComplete]);
 
   function toggleComplete(text: string) {
     setCompleted((items) => (items.includes(text) ? items.filter((item) => item !== text) : [...items, text]));
@@ -94,7 +105,7 @@ export default function AITutor({ languages, onTrainingComplete }: Props) {
     <section className="ai-tutor" aria-label="Speaking trainer">
       <div className="ai-tutor-header">
         <strong><Mic aria-hidden="true" size={18} /> Speaking Trainer</strong>
-        <p>Learn by a video-call style trainer, then review pronunciation, translation, and every word.</p>
+        <p>Practice speaking, then review pronunciation, translation, and every word.</p>
       </div>
 
       <div className="ai-tutor-controls">
@@ -114,13 +125,6 @@ export default function AITutor({ languages, onTrainingComplete }: Props) {
         <BookOpen aria-hidden="true" size={18} />
         <span><strong>{lesson.title}</strong>{lesson.goal}</span>
       </div>
-
-      <VideoCallTrainer
-        language={language}
-        phrases={lesson.phrases}
-        onPassed={(text) => setCompleted((items) => (items.includes(text) ? items : [...items, text]))}
-        onComplete={onTrainingComplete}
-      />
 
       <div className="phrase-list">
         {lesson.phrases.map((item) => (

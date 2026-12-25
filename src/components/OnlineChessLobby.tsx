@@ -6,6 +6,7 @@ type Props = {
   players: PresencePlayer[];
   friendIds: string[];
   hasAccount: boolean;
+  elo: number;
   incoming: Invite | null;
   outgoing: Invite | null;
   match: Match | null;
@@ -18,7 +19,7 @@ type Props = {
   children?: ReactNode;
 };
 
-export default function OnlineChessLobby({ connected, players, friendIds, hasAccount, incoming, outgoing, match, notice, onFind, onChallengeFriend, onCancel, onRespond, onLeave, children }: Props) {
+export default function OnlineChessLobby({ connected, players, friendIds, hasAccount, elo, incoming, outgoing, match, notice, onFind, onChallengeFriend, onCancel, onRespond, onLeave, children }: Props) {
   const availableCount = players.filter((player) => player.status === 'available').length;
   const onlineFriends = players.filter((player) => player.accountId && friendIds.includes(player.accountId) && player.status === 'available');
   return (
@@ -36,7 +37,7 @@ export default function OnlineChessLobby({ connected, players, friendIds, hasAcc
         </>
       ) : (
         <>
-          <div className="online-lobby-header"><div><p className="eyebrow">Online match</p><h3>You vs {match.opponentName}</h3></div><button className="secondary" type="button" onClick={onLeave}>Leave match</button></div>
+          <div className="online-lobby-header"><div><p className="eyebrow">Online match</p><h3>You vs {match.opponentName}</h3><p>Your rating: {elo} ELO ? opponent: {match.opponentElo} ELO</p></div><button className="secondary" type="button" onClick={onLeave}>Leave match</button></div>
           {children}
         </>
       )}

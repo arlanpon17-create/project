@@ -1,13 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import type { RealtimeChannel } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
 import { chessLobbyName, createChessClientId, type ActiveState, type Invite, type Match, type PlayerStatus, type PresencePlayer, type RemoteMove, type Response } from '../lib/onlineChessTypes';
 import ChessGame from './ChessGame';
 import OnlineChessLobby from './OnlineChessLobby';
 import { loadCommunity } from '../lib/community';
+import { loadChessElo, updateChessElo } from '../lib/chessElo';
+import { loadCloudChessElo, saveCloudChessElo } from '../lib/playerCloudState';
 
-export default function OnlineChess({ displayName, accountId }: { displayName: string; accountId?: string }) {
+export default function OnlineChess({ displayName, accountId, onDailyActivity, onEloChange }: { displayName: string; accountId?: string; onDailyActivity: () => void; onEloChange?: (rating: number) => void }) {
   const [playerId] = useState(createChessClientId);
+  const ratingKey = accountId ? `account-${accountId}` : `guest-${playerId}`;
+  const [elo, setElo] = useState(() => loadChessElo(ratingKey));
   const onlineName = displayName === 'Guest' ? `Guest-${playerId.slice(0, 4)}` : displayName;
   const [connected, setConnected] = useState(false);
   const [players, setPlayers] = useState<PresencePlayer[]>([]);
@@ -21,6 +25,22 @@ export default function OnlineChess({ displayName, accountId }: { displayName: s
   const activeRef = useRef<ActiveState>({ incoming: null, outgoing: null, match: null });
   const timeoutRef = useRef<number | null>(null);
   activeRef.current = { incoming, outgoing, match };
+
+  useEffect(() => {
+    if (!accountId) return;
+    let current = true;
+    void loadCloudChessElo(accountId).then((savedElo) => {
+      if (!current) return;
+      if (savedElo === null) {
+        void saveCloudChessElo(accountId, loadChessElo(ratingKey)).catch(() => undefined);
+        return;
+      }
+      localStorage.setItem('chess-elo:' + ratingKey, String(savedElo));
+      setElo(savedElo);
+      onEloChange?.(savedElo);
+    }).catch(() => undefined);
+    return () => { current = false; };
+  }, [accountId, onEloChange, ratingKey]);
 
   useEffect(() => {
     if (!accountId) return;
@@ -44,7 +64,7 @@ export default function OnlineChess({ displayName, accountId }: { displayName: s
         setMatch(null);
         setRemoteMove(null);
         setNotice('Your opponent disconnected. Find another player when you’re ready.');
-        void channel.track(createPresence(playerId, accountId, onlineName, 'available'));
+        void channel.track(createPresence(playerId, accountId, onlineName, elo, 'available'));
       }
     });
     channel.on('broadcast', { event: 'invite' }, ({ payload }) => {
@@ -52,12 +72,12 @@ export default function OnlineChess({ displayName, accountId }: { displayName: s
       if (invite.toId !== playerId || invite.fromId === playerId) return;
       const current = activeRef.current;
       if (current.incoming || current.outgoing || current.match) {
-        void channel.send({ type: 'broadcast', event: 'response', payload: { inviteId: invite.inviteId, fromId: playerId, fromName: onlineName, toId: invite.fromId, accepted: false } satisfies Response });
+        void channel.send({ type: 'broadcast', event: 'response', payload: { inviteId: invite.inviteId, fromId: playerId, fromName: onlineName, fromElo: elo, toId: invite.fromId, accepted: false } satisfies Response });
         return;
       }
       setIncoming(invite);
       setNotice(`${invite.fromName} challenged you to chess.`);
-      void channel.track(createPresence(playerId, accountId, onlineName, 'invited'));
+      void channel.track(createPresence(playerId, accountId, onlineName, elo, 'invited'));
     });
     channel.on('broadcast', { event: 'response' }, ({ payload }) => {
       const response = payload as Response;
@@ -66,7 +86,7 @@ export default function OnlineChess({ displayName, accountId }: { displayName: s
       if (!currentState.outgoing && currentState.incoming?.inviteId === response.inviteId && !response.accepted) {
         setIncoming(null);
         setNotice('The challenge was cancelled by the other player.');
-        void channel.track(createPresence(playerId, accountId, onlineName, 'available'));
+        void channel.track(createPresence(playerId, accountId, onlineName, elo, 'available'));
         return;
       }
       const current = currentState.outgoing;
@@ -75,12 +95,12 @@ export default function OnlineChess({ displayName, accountId }: { displayName: s
       timeoutRef.current = null;
       setOutgoing(null);
       if (response.accepted) {
-        setMatch({ inviteId: response.inviteId, opponentId: response.fromId, opponentName: response.fromName ?? 'Player', color: 'w' });
+        setMatch({ inviteId: response.inviteId, opponentId: response.fromId, opponentName: response.fromName ?? 'Player', opponentElo: response.fromElo ?? 1200, color: 'w' });
         setNotice('Challenge accepted. You are White.');
-        void channel.track(createPresence(playerId, accountId, onlineName, 'playing'));
+        void channel.track(createPresence(playerId, accountId, onlineName, elo, 'playing'));
       } else {
         setNotice('That player declined. Choose another player.');
-        void channel.track(createPresence(playerId, accountId, onlineName, 'available'));
+        void channel.track(createPresence(playerId, accountId, onlineName, elo, 'available'));
       }
     });
     channel.on('broadcast', { event: 'move' }, ({ payload }) => {
@@ -97,13 +117,13 @@ export default function OnlineChess({ displayName, accountId }: { displayName: s
       activeRef.current.match = null;
       setRemoteMove(null);
       setNotice('Your opponent left the game. Find another player when you’re ready.');
-      void channel.track(createPresence(playerId, accountId, onlineName, 'available'));
+      void channel.track(createPresence(playerId, accountId, onlineName, elo, 'available'));
     });
     channel.subscribe((status) => {
       if (status === 'SUBSCRIBED') {
         setConnected(true);
         setNotice('You are in the chess lobby. Find a random player to challenge.');
-        void channel.track(createPresence(playerId, accountId, onlineName, 'available'));
+        void channel.track(createPresence(playerId, accountId, onlineName, elo, 'available'));
       } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
         setConnected(false);
         setNotice('Could not connect to the chess lobby. Check the internet and try again.');
@@ -114,10 +134,10 @@ export default function OnlineChess({ displayName, accountId }: { displayName: s
       void supabase.removeChannel(channel);
       channelRef.current = null;
     };
-  }, [accountId, displayName, onlineName, playerId]);
+  }, [accountId, displayName, elo, onlineName, playerId]);
 
   function updatePresence(status: PlayerStatus) {
-    void channelRef.current?.track(createPresence(playerId, accountId, onlineName, status));
+    void channelRef.current?.track(createPresence(playerId, accountId, onlineName, elo, status));
   }
 
   function findRandomPlayer(targetPlayer?: PresencePlayer) {
@@ -126,7 +146,7 @@ export default function OnlineChess({ displayName, accountId }: { displayName: s
     if (match || outgoing) return;
     if (candidates.length === 0) return setNotice('No other players are waiting right now. Keep this page open and try again.');
     const opponent = candidates[Math.floor(Math.random() * candidates.length)];
-    const invite: Invite = { inviteId: createChessClientId(), fromId: playerId, fromName: onlineName, toId: opponent.playerId };
+    const invite: Invite = { inviteId: createChessClientId(), fromId: playerId, fromName: onlineName, fromElo: elo, toId: opponent.playerId };
     setOutgoing(invite);
     setNotice(`Challenge sent to ${opponent.displayName}. Waiting for a reply…`);
     updatePresence('invited');
@@ -145,10 +165,10 @@ export default function OnlineChess({ displayName, accountId }: { displayName: s
     setIncoming(null);
     void channelRef.current?.send({
       type: 'broadcast', event: 'response',
-      payload: { inviteId: invite.inviteId, fromId: playerId, fromName: onlineName, toId: invite.fromId, accepted } satisfies Response,
+      payload: { inviteId: invite.inviteId, fromId: playerId, fromName: onlineName, fromElo: elo, toId: invite.fromId, accepted } satisfies Response,
     });
     if (accepted) {
-      setMatch({ inviteId: invite.inviteId, opponentId: invite.fromId, opponentName: invite.fromName, color: 'b' });
+      setMatch({ inviteId: invite.inviteId, opponentId: invite.fromId, opponentName: invite.fromName, opponentElo: invite.fromElo, color: 'b' });
       setNotice(`You accepted ${invite.fromName}’s challenge. You are Black.`);
       updatePresence('playing');
     } else {
@@ -157,7 +177,7 @@ export default function OnlineChess({ displayName, accountId }: { displayName: s
     }
   }
 
-  function sendMove(move: { from: string; to: string; promotion: 'q' }) {
+  function sendMove(move: { from: string; to: string; promotion: 'q' | 'r' | 'b' | 'n' }) {
     if (!match) return;
     void channelRef.current?.send({
       type: 'broadcast', event: 'move',
@@ -180,6 +200,7 @@ export default function OnlineChess({ displayName, accountId }: { displayName: s
       players={players}
       friendIds={friendIds}
       hasAccount={Boolean(accountId)}
+      elo={elo}
       incoming={incoming}
       outgoing={outgoing}
       match={match}
@@ -189,7 +210,7 @@ export default function OnlineChess({ displayName, accountId }: { displayName: s
       onCancel={() => {
         if (!outgoing) return;
         if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
-        void channelRef.current?.send({ type: 'broadcast', event: 'response', payload: { inviteId: outgoing.inviteId, fromId: playerId, fromName: onlineName, toId: outgoing.toId, accepted: false } satisfies Response });
+        void channelRef.current?.send({ type: 'broadcast', event: 'response', payload: { inviteId: outgoing.inviteId, fromId: playerId, fromName: onlineName, fromElo: elo, toId: outgoing.toId, accepted: false } satisfies Response });
         setOutgoing(null);
         setNotice('Challenge cancelled.');
         updatePresence('available');
@@ -197,11 +218,11 @@ export default function OnlineChess({ displayName, accountId }: { displayName: s
       onRespond={respondToInvite}
       onLeave={leaveMatch}
     >
-      {match && <ChessGame key={match.inviteId} mode="online" playerColor={match.color} remoteMove={remoteMove} onMove={sendMove} />}
+      {match && <ChessGame key={match.inviteId} mode="online" playerColor={match.color} remoteMove={remoteMove} onMove={sendMove} onGameOver={(score) => { const nextElo = updateChessElo(ratingKey, match.opponentElo, score); setElo(nextElo); onEloChange?.(nextElo); if (accountId) void saveCloudChessElo(accountId, nextElo).catch(() => undefined); updatePresence('available'); onDailyActivity(); }} />}
     </OnlineChessLobby>
   );
 }
 
-function createPresence(playerId: string, accountId: string | undefined, displayName: string, status: PlayerStatus): PresencePlayer {
-  return { playerId, accountId, displayName, status };
+function createPresence(playerId: string, accountId: string | undefined, displayName: string, elo: number, status: PlayerStatus): PresencePlayer {
+  return { playerId, accountId, displayName, elo, status };
 }

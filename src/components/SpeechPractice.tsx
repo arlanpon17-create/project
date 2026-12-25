@@ -55,8 +55,8 @@ function normalizeSpeech(text: string) {
   return text
     .toLowerCase()
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-zа-яё0-9\s]/gi, ' ')
+    .replace(/\p{M}/gu, '')
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -78,6 +78,9 @@ export default function SpeechPractice({ language, target, onPassed }: Props) {
   const [score, setScore] = useState<number | null>(null);
   const [message, setMessage] = useState('');
   const [showFallback, setShowFallback] = useState(false);
+  const heardSpeechRef = useRef(false);
+  const passedRef = useRef(false);
+  const recognitionErrorRef = useRef(false);
 
   function showMessage(nextMessage: string) {
     setMessage(nextMessage);
@@ -89,6 +92,9 @@ export default function SpeechPractice({ language, target, onPassed }: Props) {
     setShowFallback(false);
     setTranscript('');
     setScore(null);
+    heardSpeechRef.current = false;
+    passedRef.current = false;
+    recognitionErrorRef.current = false;
     setMessage('Starting microphone...');
 
     const speechWindow = window as SpeechWindow;
@@ -108,7 +114,7 @@ export default function SpeechPractice({ language, target, onPassed }: Props) {
 
     const recognition = new Recognition();
     recognition.lang = languageCodes[language] ?? 'en-US';
-    recognition.interimResults = true;
+    recognition.interimResults = false;
     recognition.continuous = false;
     recognition.maxAlternatives = 3;
     recognition.onresult = (event) => {
@@ -116,17 +122,36 @@ export default function SpeechPractice({ language, target, onPassed }: Props) {
       const heard = Array.from(alternatives ?? [], (result) => result.transcript)
         .reduce((best, option) => getScore(target, option) > getScore(target, best) ? option : best, '');
       const nextScore = getScore(target, heard);
+      heardSpeechRef.current = Boolean(heard.trim());
       setTranscript(heard);
       setScore(nextScore);
       setMessage(nextScore >= 50 ? 'Good speaking. Keep repeating it.' : 'I heard you. Try once more, slowly and clearly.');
-      if (nextScore >= 50) onPassed();
+      if (nextScore >= 50 && !passedRef.current) {
+        passedRef.current = true;
+        onPassed();
+      }
     };
-    recognition.onerror = (event) => setMessage(
-      event.error === 'not-allowed'
-        ? 'Please allow microphone access, then tap Listen to me again.'
-        : 'I could not hear clearly. Try again closer to the microphone.',
-    );
-    recognition.onend = () => setIsListening(false);
+    recognition.onerror = (event) => {
+      recognitionErrorRef.current = true;
+      setIsListening(false);
+      setShowFallback(true);
+      const errors: Record<string, string> = {
+        'not-allowed': 'Microphone access is blocked. Allow it in the browser address bar, then try again.',
+        'service-not-allowed': 'This browser or device has speech recognition turned off. Try Chrome or Edge.',
+        'audio-capture': 'No microphone was found. Connect or enable a microphone, then try again.',
+        'no-speech': 'I did not hear speech. Check your microphone and try speaking after listening starts.',
+        network: 'Speech recognition could not connect. Check your internet and try again.',
+        'language-not-supported': 'This browser does not support speech recognition for this language.',
+      };
+      setMessage(errors[event.error] ?? 'Speech recognition stopped. Check microphone permission and try again.');
+    };
+    recognition.onend = () => {
+      setIsListening(false);
+      if (!heardSpeechRef.current && !recognitionErrorRef.current) {
+        setShowFallback(true);
+        setMessage('No speech detected. Check microphone permission, then try again.');
+      }
+    };
     recognitionRef.current = recognition;
     setTranscript('');
     setScore(null);
