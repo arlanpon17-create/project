@@ -18,10 +18,15 @@ export default function DevicePairingSignIn({ code, onCancel, onDone }: Props) {
     const start = async () => {
       const { error: requestError } = await supabase.functions.invoke('device-pairing', { body: { action: 'request', code } });
       if (!active) return;
-      if (requestError) { setError('This QR code expired. Create a new one on the other device.'); return; }
+      if (requestError) { setError(`Could not start QR sign-in: ${requestError.message}`); return; }
       timer = window.setInterval(async () => {
         const { data, error: checkError } = await supabase.functions.invoke('device-pairing', { body: { action: 'watch', code } });
-        if (!active || checkError) return;
+        if (!active) return;
+        if (checkError) {
+          window.clearInterval(timer);
+          setError(`Could not check QR sign-in: ${checkError.message}`);
+          return;
+        }
         if (data?.status === 'approved') {
           setApproved(true);
           setMessage('Enter the six-digit code shown on the signed-in device.');
