@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { QrCode } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
@@ -10,6 +10,7 @@ export default function DevicePairingSignIn({ code, onCancel, onDone }: Props) {
   const [verificationCode, setVerificationCode] = useState('');
   const [approved, setApproved] = useState(false);
   const [checking, setChecking] = useState(false);
+  const cancelled = useRef(false);
 
   useEffect(() => {
     let active = true;
@@ -48,7 +49,14 @@ export default function DevicePairingSignIn({ code, onCancel, onDone }: Props) {
       setChecking(false);
       return;
     }
+    if (cancelled.current) return;
+    const { data: currentSession } = await supabase.auth.getSession();
     const { error: verifyError } = await supabase.auth.verifyOtp({ token_hash: data.token_hash, type: 'magiclink' });
+    if (cancelled.current) {
+      if (currentSession.session) await supabase.auth.setSession({ access_token: currentSession.session.access_token, refresh_token: currentSession.session.refresh_token });
+      else await supabase.auth.signOut();
+      return;
+    }
     if (verifyError) {
       setError('Could not finish sign-in. Scan a fresh QR code.');
       setChecking(false);
@@ -59,6 +67,7 @@ export default function DevicePairingSignIn({ code, onCancel, onDone }: Props) {
   }
 
   async function cancelPairing() {
+    cancelled.current = true;
     await supabase.functions.invoke('device-pairing', { body: { action: 'cancel-request', code } });
     onCancel();
   }
