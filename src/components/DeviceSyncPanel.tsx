@@ -67,7 +67,17 @@ export default function DeviceSyncPanel({ userId, onSignIn }: { userId?: string;
     return () => window.clearInterval(timer);
   }, [code, status, userId]);
   async function createPairing() {
-    const { data, error: invokeError } = await supabase.functions.invoke('device-pairing', { body: { action: 'create' } });
+    const { data: authData, error: authError } = await supabase.auth.getSession();
+    const session = authData.session;
+    if (authError || !session || session.user.id !== userId) {
+      setError('Your sign-in session is missing or expired. Sign in again, then try creating a QR code.');
+      setStatus('error');
+      return;
+    }
+    const { data, error: invokeError } = await supabase.functions.invoke('device-pairing', {
+      body: { action: 'create' },
+      headers: { Authorization: `Bearer ${session.access_token}` },
+    });
     if (invokeError || !data?.code) { setError(await getFunctionErrorMessage(invokeError, data)); setStatus('error'); return; }
     setCode(data.code); setStatus('waiting'); setError('');
   }
