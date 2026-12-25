@@ -2020,6 +2020,12 @@ h2 {
 .chess-analysis-moves li > span:first-child { color: var(--subtle); }
 .chess-analysis-moves li small { grid-column: 1 / -1; color: var(--muted); font-size: 11px; }
 .device-sync-panel { display: grid; justify-items: start; gap: 12px; margin-top: 18px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--panel-soft); }
+.app-review { display: grid; gap: 10px; margin-top: 16px; padding: 16px; }
+.app-review h3 { margin: 0; }
+.review-rating { display: flex; gap: 4px; margin: 0; padding: 0; border: 0; }
+.review-rating legend { margin-bottom: 6px; font-weight: 600; }
+.review-rating button { min-height: 36px; padding: 4px; border: 0; color: var(--accent); background: transparent; }
+.app-review textarea { width: 100%; resize: vertical; }
 .device-sync-copy { display: flex; align-items: flex-start; gap: 10px; color: var(--accent); }
 .device-sync-copy strong { color: var(--ink); }
 .device-sync-copy p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }

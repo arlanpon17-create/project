@@ -41,6 +41,7 @@ import type { Session } from '@supabase/supabase-js';
 import DeviceSyncPanel from './components/DeviceSyncPanel';
 import DevicePairingSignIn from './components/DevicePairingSignIn';
 import QrCodeScanner from './components/QrCodeScanner';
+import AppReviewForm from './components/AppReviewForm';
 import LoginVerificationInbox from './components/LoginVerificationInbox';
 import { loadCloudPlayerState, saveCloudPlayerState } from './lib/playerCloudState';
 import AITutor from './components/AITutor';
@@ -3258,6 +3259,7 @@ export default function App() {
               )}
 
               <DeviceSyncPanel userId={oauthUserId || undefined} onSignIn={() => void signInWithGoogle()} />
+              <AppReviewForm userId={oauthUserId || undefined} />
               {authMessage && <p className="feedback">{authMessage}</p>}
             </div>
 
