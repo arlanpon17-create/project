@@ -82,7 +82,9 @@ export default function DevicePairingSignIn({ code, onCancel, onDone }: Props) {
         <input id="device-verification-code" value={verificationCode} onChange={(event) => setVerificationCode(event.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required />
         <button type="submit" disabled={verificationCode.length !== 6 || checking}>{checking ? 'Checking…' : 'Verify and sign in'}</button>
       </form>}
-      <button type="button" onClick={() => void cancelPairing()}>Cancel</button>
+      <button type="button" onClick={() => void cancelPairing()} disabled={checking}>
+        {checking ? 'Finishing sign-in…' : 'Cancel'}
+      </button>
     </div>
   </div>;
 }
