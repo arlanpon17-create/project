@@ -22,11 +22,19 @@ export default function DeviceSyncPanel({ userId, onSignIn }: { userId?: string;
   async function refreshDevices() {
     if (!userId) return;
     const { data, error: loadError } = await supabase.from('account_devices').select('device_id,device_name,last_seen').eq('user_id', userId).order('last_seen', { ascending: false });
-    if (loadError) { setDevicesError('Could not load signed-in devices. Please refresh.'); return; }
+    if (loadError) { setDevicesError(`Could not load signed-in devices: ${loadError.message}`); return; }
     setDevicesError('');
     setDevices((data ?? []) as Device[]);
   }
-  useEffect(() => { void refreshDevices(); }, [userId]);
+  useEffect(() => {
+    if (!userId) return;
+    const deviceName = (/iPad|Tablet/i.test(navigator.userAgent) ? 'Tablet' : /Mobi|Android/i.test(navigator.userAgent) ? 'Phone' : 'Computer') + ' · ' + (navigator.platform || 'Web browser');
+    void supabase.from('account_devices').upsert({ user_id: userId, device_id: currentId, device_name: deviceName, last_seen: new Date().toISOString() }, { onConflict: 'user_id,device_id' }).then(({ error: saveError }) => {
+      if (saveError) setDevicesError(`Could not register this device: ${saveError.message}`);
+      else void refreshDevices();
+    });
+    void refreshDevices();
+  }, [userId]);
   useEffect(() => {
     if (!userId) return;
     const timer = window.setInterval(() => { void refreshDevices(); }, 10000);
