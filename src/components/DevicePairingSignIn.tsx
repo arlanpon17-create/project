@@ -1,36 +1,74 @@
-import { useEffect, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { QrCode } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
-export default function DevicePairingSignIn({ code, onCancel, onDone }: { code: string; onCancel: () => void; onDone: () => void }) {
+type Props = { code: string; onCancel: () => void; onDone: () => void };
+
+export default function DevicePairingSignIn({ code, onCancel, onDone }: Props) {
   const [message, setMessage] = useState('Asking the signed-in device to approve...');
   const [error, setError] = useState('');
+  const [verificationCode, setVerificationCode] = useState('');
+  const [approved, setApproved] = useState(false);
+  const [checking, setChecking] = useState(false);
+
   useEffect(() => {
     let active = true;
-    let busy = false;
     let timer = 0;
     const start = async () => {
       const { error: requestError } = await supabase.functions.invoke('device-pairing', { body: { action: 'request', code } });
       if (!active) return;
       if (requestError) { setError('This QR code expired. Create a new one on the other device.'); return; }
       timer = window.setInterval(async () => {
-        if (busy || !active) return;
-        busy = true;
-        const { data, error: checkError } = await supabase.functions.invoke('device-pairing', { body: { action: 'exchange', code } });
-        if (checkError) { busy = false; return; }
-        if (data?.status === 'approved' && data.token_hash) {
+        const { data, error: checkError } = await supabase.functions.invoke('device-pairing', { body: { action: 'watch', code } });
+        if (!active || checkError) return;
+        if (data?.status === 'approved') {
+          setApproved(true);
+          setMessage('Enter the six-digit code shown on the signed-in device.');
           window.clearInterval(timer);
-          const { error: verifyError } = await supabase.auth.verifyOtp({ token_hash: data.token_hash, type: 'magiclink' });
-          if (verifyError) setError('Could not finish sign-in. Scan a fresh QR code.');
-          else { await supabase.functions.invoke('device-pairing', { body: { action: 'complete', code } }); onDone(); }
         } else if (data?.status === 'cancelled' || data?.status === 'consumed') {
-          window.clearInterval(timer); setError('Pairing was cancelled. Scan a new QR code.');
-        } else setMessage('Waiting for approval on the other device...');
-        busy = false;
+          window.clearInterval(timer);
+          setError('Pairing was cancelled. Scan a new QR code.');
+        }
       }, 1200);
     };
     void start();
     return () => { active = false; if (timer) window.clearInterval(timer); };
   }, [code]);
-  return <div className="device-pair-signin" role="dialog" aria-modal="true"><div><QrCode size={28} /><h2>Connect this device</h2><p>{error || message}</p>{error ? <button type="button" onClick={onCancel}>Close</button> : <button type="button" onClick={onCancel}>Cancel</button>}</div></div>;
+
+  async function finishSignIn(event: FormEvent) {
+    event.preventDefault();
+    if (verificationCode.length !== 6 || checking) return;
+    setChecking(true);
+    setError('');
+    const { data, error: checkError } = await supabase.functions.invoke('device-pairing', {
+      body: { action: 'exchange', code, verificationCode },
+    });
+    if (checkError || !data?.token_hash) {
+      setError('That code did not match. Check the code on the other device and try again.');
+      setChecking(false);
+      return;
+    }
+    const { error: verifyError } = await supabase.auth.verifyOtp({ token_hash: data.token_hash, type: 'magiclink' });
+    if (verifyError) {
+      setError('Could not finish sign-in. Scan a fresh QR code.');
+      setChecking(false);
+      return;
+    }
+    await supabase.functions.invoke('device-pairing', { body: { action: 'complete', code } });
+    onDone();
+  }
+
+  return <div className="device-pair-signin" role="dialog" aria-modal="true" aria-labelledby="device-pair-title">
+    <div>
+      <QrCode size={28} />
+      <h2 id="device-pair-title">Connect this device</h2>
+      <p role={error ? 'alert' : 'status'}>{error || message}</p>
+      {approved && !error && <form className="device-pair-code-form" onSubmit={(event) => void finishSignIn(event)}>
+        <label htmlFor="device-verification-code">Verification code</label>
+        <input id="device-verification-code" value={verificationCode} onChange={(event) => setVerificationCode(event.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required />
+        <button type="submit" disabled={verificationCode.length !== 6 || checking}>{checking ? 'Checking…' : 'Verify and sign in'}</button>
+      </form>}
+      <button type="button" onClick={onCancel}>Cancel</button>
+    </div>
+  </div>;
 }

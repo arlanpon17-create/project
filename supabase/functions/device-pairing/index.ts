@@ -29,7 +29,11 @@ Deno.serve(async (req) => {
     }
     const { data: row, error } = await admin.from('device_pairing_requests').select('*').eq('code_hash', await hash(code)).maybeSingle();
     if (error || !row || new Date(row.expires_at).getTime() < Date.now()) return json({ error: 'Pairing code expired.' }, 410);
-    if (action === 'exchange') return json({ status: row.status, token_hash: row.status === 'approved' ? row.token_hash : null });
+    if (action === 'exchange') {
+      const verificationCode = String(body.verificationCode ?? '').replace(/\D/g, '');
+      const verified = row.status === 'approved' && verificationCode.length === 6 && row.verification_code_hash === await hash(verificationCode);
+      return json({ status: row.status, token_hash: verified ? row.token_hash : null });
+    }
     if (action === 'request') {
       if (row.status !== 'waiting') return json({ status: row.status });
       await admin.from('device_pairing_requests').update({ status: 'requested' }).eq('id', row.id).eq('status', 'waiting');
@@ -48,10 +52,11 @@ Deno.serve(async (req) => {
     }
     if (action === 'approve') {
       if (row.status !== 'requested') return json({ error: 'No device is waiting for approval.' }, 409);
+      const verificationCode = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
       const { data: link, error: linkError } = await admin.auth.admin.generateLink({ type: 'magiclink', email: user.email! });
       if (linkError || !link.properties.hashed_token) throw linkError ?? new Error('Could not create login token.');
-      await admin.from('device_pairing_requests').update({ status: 'approved', token_hash: link.properties.hashed_token }).eq('id', row.id).eq('status', 'requested');
-      return json({ status: 'approved' });
+      await admin.from('device_pairing_requests').update({ status: 'approved', token_hash: link.properties.hashed_token, verification_code_hash: await hash(verificationCode) }).eq('id', row.id).eq('status', 'requested');
+      return json({ status: 'approved', verification_code: verificationCode });
     }
     return json({ error: 'Unknown action.' }, 400);
   } catch (error) {

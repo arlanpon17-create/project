@@ -40,6 +40,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { Session } from '@supabase/supabase-js';
 import DeviceSyncPanel from './components/DeviceSyncPanel';
 import DevicePairingSignIn from './components/DevicePairingSignIn';
+import LoginVerificationInbox from './components/LoginVerificationInbox';
 import { loadCloudPlayerState, saveCloudPlayerState } from './lib/playerCloudState';
 import AITutor from './components/AITutor';
 import BackgroundMusic from './components/BackgroundMusic';
@@ -1688,6 +1689,8 @@ export default function App() {
   const [authPassword, setAuthPassword] = useState('');
   const [authMessage, setAuthMessage] = useState('');
   const [authMode, setAuthMode] = useState<'login' | 'register' | null>(null);
+  const [loginRequestId, setLoginRequestId] = useState('');
+  const [loginVerificationCode, setLoginVerificationCode] = useState('');
   const [showQrLoginHelp, setShowQrLoginHelp] = useState(false);
   const [saveMessage, setSaveMessage] = useState('');
   const [profileImageUrl, setProfileImageUrl] = useState(() => {
@@ -2453,27 +2456,30 @@ export default function App() {
     }
   }
 
-  function handleLogin(event: FormEvent) {
+  async function getLocalAccountEmail(name: string) {
+    const bytes = new TextEncoder().encode(name.trim().toLowerCase());
+    const digest = await crypto.subtle.digest('SHA-256', bytes);
+    const hash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+    return `player-${hash}@accounts.arlangame.app`;
+  }
+
+  async function handleLogin(event: FormEvent) {
     event.preventDefault();
     const name = authName.trim();
     const accounts = readAccounts();
-
-    if (!accounts[name] || accounts[name].password !== authPassword) {
-      setAuthMessage('Player name or password is wrong.');
-      return;
+    setAuthMessage('Checking your account…');
+    const localAccount = accounts[name];
+    if (localAccount?.password === authPassword) {
+      await supabase.functions.invoke('account-login', { body: { action: 'register', name, password: authPassword } });
     }
-
-    setOauthUserId('');
-    localStorage.removeItem(oauthPlayerKey);
-    void supabase.auth.signOut();
-    setPlayerName(name);
-    setProfileImageUrl(accounts[name].avatarUrl ?? '');
-    applyProgress(accounts[name].progress, normalizeSettings(accounts[name].settings));
-    clearAuthForm();
-    setView('quest');
+    setLoginVerificationCode('');
+    const { data, error } = await supabase.functions.invoke('account-login', { body: { action: 'start', name, password: authPassword } });
+    if (error || !data?.requestId) { setAuthMessage(data?.error || 'Player name or password is wrong.'); return; }
+    setLoginRequestId(data.requestId);
+    setAuthMessage('A verification code was sent to your signed-in devices. Enter it below.');
   }
 
-  function handleRegister(event: FormEvent) {
+  async function handleRegister(event: FormEvent) {
     event.preventDefault();
     const name = authName.trim();
     const accounts = readAccounts();
@@ -2519,13 +2525,27 @@ export default function App() {
       avatarUrl: '',
     };
     writeAccounts(accounts);
-    setOauthUserId('');
-    localStorage.removeItem(oauthPlayerKey);
-    void supabase.auth.signOut();
-    setPlayerName(name);
-    setProfileImageUrl('');
+    setAuthMessage('Creating your account…');
+    const { data, error } = await supabase.functions.invoke('account-login', { body: { action: 'register', name, password: authPassword } });
+    if (error || !data?.email) { setAuthMessage(data?.error || 'Could not create the account.'); return; }
+    const result = await supabase.auth.signInWithPassword({ email: data.email, password: authPassword });
+    if (result.error) { setAuthMessage(result.error.message); return; }
     clearAuthForm();
-    setView('quest');
+  }
+
+  async function verifyLocalLogin(event: FormEvent) {
+    event.preventDefault();
+    const { data, error } = await supabase.functions.invoke('account-login', { body: { action: 'verify', requestId: loginRequestId, code: loginVerificationCode } });
+    if (error) { setAuthMessage(data?.error || 'That code did not work.'); return; }
+    const email = await getLocalAccountEmail(authName);
+    const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({ email, password: authPassword });
+    if (signInError) { setAuthMessage(signInError.message); return; }
+    const localAccount = readAccounts()[authName.trim()];
+    if (localAccount?.password === authPassword && signInData.user) {
+      localStorage.setItem(getOAuthProgressKey(signInData.user.id), JSON.stringify(localAccount.progress));
+      localStorage.setItem(getOAuthSettingsKey(signInData.user.id), JSON.stringify(localAccount.settings));
+      void saveCloudPlayerState(signInData.user.id, { progress: localAccount.progress, settings: localAccount.settings, profile_image_url: localAccount.avatarUrl ?? '' });
+    }
   }
 
   function logout() {
@@ -2583,6 +2603,7 @@ export default function App() {
     <main className="game-shell">
       <BackgroundMusic enabled={Boolean(settings.music)} />
       {pairingCode && <DevicePairingSignIn code={pairingCode} onCancel={() => setPairingCode('')} onDone={() => setPairingCode('')} />}
+      {oauthUserId && <LoginVerificationInbox userId={oauthUserId} />}
       {showWelcomeScreen && (
         <button className="welcome-screen" type="button" onClick={() => setShowWelcomeScreen(false)}>
           <span className="eyebrow">{t('languageQuest')}</span>
@@ -3024,6 +3045,12 @@ export default function App() {
                 <ButtonLabel icon={LogIn}>Login</ButtonLabel>
               </button>
             </form>
+            {loginRequestId && <form className="auth-form" onSubmit={(event) => void verifyLocalLogin(event)}>
+              <label>Verification code
+                <input value={loginVerificationCode} onChange={(event) => setLoginVerificationCode(event.target.value)} inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required />
+              </label>
+              <button type="submit">Verify and log in</button>
+            </form>}
             {authMessage && <p className="feedback">{authMessage}</p>}
             <p className="auth-switch">New here? <button className="text-button" type="button" onClick={() => { setShowQrLoginHelp(false); setView('register'); }}>Create an account</button></p>
           </section>
