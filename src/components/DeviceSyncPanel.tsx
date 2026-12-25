@@ -1,10 +1,21 @@
 import { useEffect, useState } from 'react';
 import { Check, Copy, Laptop, QrCode, Smartphone, X } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
+import { FunctionsHttpError } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
 
 type Device = { device_id: string; device_name: string; last_seen: string };
 type PairStatus = 'idle' | 'waiting' | 'requested' | 'approved' | 'error';
+async function getFunctionErrorMessage(error: Error | null, response: { error?: string } | null) {
+  if (response?.error) return response.error;
+  if (error instanceof FunctionsHttpError) {
+    try {
+      const body = await error.context.json() as { error?: string };
+      if (body.error) return body.error;
+    } catch { /* Keep the generic message when the response has no JSON body. */ }
+  }
+  return error?.message ?? 'The request failed. Please try again.';
+}
 const deviceIdKey = 'language-quest-device-id';
 function getDeviceId() {
   let id = localStorage.getItem(deviceIdKey);
@@ -53,12 +64,12 @@ export default function DeviceSyncPanel({ userId, onSignIn }: { userId?: string;
   }, [code, status, userId]);
   async function createPairing() {
     const { data, error: invokeError } = await supabase.functions.invoke('device-pairing', { body: { action: 'create' } });
-    if (invokeError || !data?.code) { setError(data?.error ?? invokeError?.message ?? 'Could not create a QR code.'); setStatus('error'); return; }
+    if (invokeError || !data?.code) { setError(await getFunctionErrorMessage(invokeError, data)); setStatus('error'); return; }
     setCode(data.code); setStatus('waiting'); setError('');
   }
   async function approve() {
     const { data, error: invokeError } = await supabase.functions.invoke('device-pairing', { body: { action: 'approve', code } });
-    if (invokeError) { setError(data?.error ?? invokeError.message); setStatus('error'); return; }
+    if (invokeError) { setError(await getFunctionErrorMessage(invokeError, data)); setStatus('error'); return; }
     setStatus('approved');
     setVerificationCode(data?.verification_code ?? '');
   }
