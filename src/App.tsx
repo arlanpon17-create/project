@@ -23,6 +23,7 @@ import {
   Music,
   PackageOpen,
   Play,
+  QrCode,
   RotateCcw,
   Save,
   Settings,
@@ -1677,6 +1678,7 @@ export default function App() {
   const [authPassword, setAuthPassword] = useState('');
   const [authMessage, setAuthMessage] = useState('');
   const [authMode, setAuthMode] = useState<'login' | 'register' | null>(null);
+  const [showQrLoginHelp, setShowQrLoginHelp] = useState(false);
   const [saveMessage, setSaveMessage] = useState('');
   const [profileImageUrl, setProfileImageUrl] = useState(() => {
     const accounts = readAccounts();
@@ -2979,6 +2981,19 @@ export default function App() {
             <p className="eyebrow">{t('login')}</p>
             <h2>Continue your quest.</h2>
             <GoogleAuthButton mode="login" onSignIn={() => void signInWithGoogle()} />
+            <button className="secondary" type="button" onClick={() => setShowQrLoginHelp((open) => !open)}>
+              <ButtonLabel icon={QrCode}>Login by QR</ButtonLabel>
+            </button>
+            {showQrLoginHelp && <div className="qr-login-help" role="status">
+              <strong>Log in with a QR code</strong>
+              <ol>
+                <li>On a device already signed in, open Settings.</li>
+                <li>Under “Sync your account,” choose “Add another device.”</li>
+                <li>Scan the QR code with this device’s camera and keep this page open.</li>
+                <li>Approve the request on the signed-in device.</li>
+              </ol>
+              <p>After scanning, this page will finish signing you in automatically.</p>
+            </div>}
             <p className="auth-divider">or use a local player profile</p>
             <form className="auth-form" onSubmit={handleLogin}>
               <label>
@@ -3000,6 +3015,7 @@ export default function App() {
               </button>
             </form>
             {authMessage && <p className="feedback">{authMessage}</p>}
+            <p className="auth-switch">New here? <button className="text-button" type="button" onClick={() => { setShowQrLoginHelp(false); setView('register'); }}>Create an account</button></p>
           </section>
         )}
 
@@ -3008,6 +3024,19 @@ export default function App() {
             <p className="eyebrow">{t('register')}</p>
             <h2>{t('createPlayer')}</h2>
             <GoogleAuthButton mode="register" onSignIn={() => void signInWithGoogle()} />
+            <button className="secondary" type="button" onClick={() => setShowQrLoginHelp((open) => !open)}>
+              <ButtonLabel icon={QrCode}>Login by QR</ButtonLabel>
+            </button>
+            {showQrLoginHelp && <div className="qr-login-help" role="status">
+              <strong>Log in with a QR code</strong>
+              <ol>
+                <li>On a device already signed in, open Settings.</li>
+                <li>Under “Sync your account,” choose “Add another device.”</li>
+                <li>Scan the QR code with this device’s camera and keep this page open.</li>
+                <li>Approve the request on the signed-in device.</li>
+              </ol>
+              <p>After scanning, this page will finish signing you in automatically.</p>
+            </div>}
             <p className="auth-divider">{t('createLocalProfile')}</p>
             <form className="auth-form" onSubmit={handleRegister}>
               <label>
@@ -3030,6 +3059,7 @@ export default function App() {
               </button>
             </form>
             {authMessage && <p className="feedback">{authMessage}</p>}
+            <p className="auth-switch">Already have an account? <button className="text-button" type="button" onClick={() => { setShowQrLoginHelp(false); setView('login'); }}>Log in</button></p>
           </section>
         )}
 
