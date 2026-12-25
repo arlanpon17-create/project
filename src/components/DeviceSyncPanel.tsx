@@ -75,7 +75,7 @@ export default function DeviceSyncPanel({ userId, onSignIn }: { userId?: string;
       {status === 'idle' || status === 'error' ? <button type="button" onClick={() => void createPairing()}><QrCode size={17} /> Add another device</button> : <div className="device-pair-flow">
         {status === 'waiting' && <><QRCodeSVG value={pairUrl.toString()} size={168} level="M" includeMargin /><p>Scan this with the new device’s camera. Keep this screen open.</p><button type="button" onClick={() => void navigator.clipboard?.writeText(pairUrl.toString())}><Copy size={16} /> Copy link</button></>}
         {status === 'requested' && <><p>A device scanned the code. Approve its sign-in?</p><button type="button" onClick={() => void approve()}><Check size={16} /> Approve device</button></>}
-        {status === 'approved' && <p><Check size={17} /> Enter this one-time code on the new device: <strong>{verificationCode}</strong></p>}
+        {status === 'approved' && <><p><Check size={17} /> New device approved and waiting to connect.</p><p>Enter this one-time code on that device: <strong>{verificationCode}</strong></p></>}
         <button type="button" aria-label="Cancel device pairing" onClick={() => void cancel()}><X size={16} /> Cancel</button>
       </div>}
       {error && <p role="alert">{error}</p>}

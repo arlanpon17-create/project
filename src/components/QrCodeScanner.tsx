@@ -13,8 +13,8 @@ export default function QrCodeScanner({ onScan, onClose }: Props) {
     let active = true;
     void import('@zxing/browser').then(({ BrowserQRCodeReader }) => {
       if (!active || !videoRef.current) return;
-      const reader = new BrowserQRCodeReader();
-      return reader.decodeFromConstraints({ audio: false, video: { facingMode: { ideal: 'environment' } } }, videoRef.current, (result, scanError, controls) => {
+      const reader = new BrowserQRCodeReader(undefined, { delayBetweenScanAttempts: 1000 });
+      return reader.decodeFromConstraints({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } }, videoRef.current, (result, scanError, controls) => {
         stopScanner = () => controls.stop();
         if (result && active) {
           active = false;
