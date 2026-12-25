@@ -2,7 +2,6 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type' };
 const url = Deno.env.get('SUPABASE_URL')!;
-const anon = Deno.env.get('SUPABASE_ANON_KEY')!;
 const admin = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 const hash = async (value: string) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value))), (b) => b.toString(16).padStart(2, '0')).join('');
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
@@ -16,7 +15,7 @@ Deno.serve(async (req) => {
     const auth = req.headers.get('Authorization')?.replace('Bearer ', '');
     const getOwner = async () => {
       if (!auth) return null;
-      const { data } = await createClient(url, anon).auth.getUser(auth);
+      const { data } = await admin.auth.getUser(auth);
       return data.user ?? null;
     };
     if (action === 'create') {
