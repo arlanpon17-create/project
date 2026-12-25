@@ -152,6 +152,16 @@ h2 {
   width: min(1280px, calc(100% - 32px));
   margin: 0 auto;
   padding: 32px 0 56px;
+  animation: site-enter 450ms ease-out both;
+}
+
+@keyframes site-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-shell { animation: none; }
 }
 
 .quest-panel,
