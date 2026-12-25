@@ -6,6 +6,10 @@ import { supabase } from '../lib/supabase';
 
 type Device = { device_id: string; device_name: string; last_seen: string };
 type PairStatus = 'idle' | 'waiting' | 'requested' | 'approved' | 'error';
+async function hashPairingCode(code: string) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
 async function getFunctionErrorMessage(error: Error | null, response: { error?: string } | null) {
   if (response?.error) return response.error;
   if (error instanceof FunctionsHttpError) {
@@ -78,12 +82,10 @@ export default function DeviceSyncPanel({ userId, onSignIn }: { userId?: string;
       setStatus('error');
       return;
     }
-    const { data, error: invokeError } = await supabase.functions.invoke('device-pairing', {
-      body: { action: 'create' },
-      headers: { Authorization: `Bearer ${session.access_token}` },
-    });
-    if (invokeError || !data?.code) { setError(await getFunctionErrorMessage(invokeError, data)); setStatus('error'); return; }
-    setCode(data.code); setStatus('waiting'); setError('');
+    const rawCode = Array.from(crypto.getRandomValues(new Uint8Array(32)), (byte) => byte.toString(16).padStart(2, '0')).join('');
+    const { error: insertError } = await supabase.from('device_pairing_requests').insert({ owner_user_id: session.user.id, code_hash: await hashPairingCode(rawCode) });
+    if (insertError) { setError(`Could not create a QR code: ${insertError.message}`); setStatus('error'); return; }
+    setCode(rawCode); setStatus('waiting'); setError('');
   }
   async function approve() {
     const { data, error: invokeError } = await supabase.functions.invoke('device-pairing', { body: { action: 'approve', code } });
