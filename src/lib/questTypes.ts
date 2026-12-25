@@ -33,7 +33,15 @@ export type Language =
   | 'Swahili'
   | 'Bengali'
   | 'Urdu'
-  | 'Persian';
+  | 'Persian'
+  | 'Croatian'
+  | 'Hungarian'
+  | 'Icelandic'
+  | 'Irish'
+  | 'Catalan'
+  | 'Serbian'
+  | 'Esperanto'
+  | 'Latin';
 
 export type Quest = {
   prompt: string;

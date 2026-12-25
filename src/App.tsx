@@ -57,6 +57,7 @@ import {
 import { supabase } from './lib/supabase';
 import type { PlayerSnapshot } from './lib/rewards';
 import { additionalLanguageQuests } from './lib/extraLanguageQuests';
+import { beginnerLanguageQuests } from './lib/newLanguageQuests';
 import type { Language, Quest } from './lib/questTypes';
 import ChessCourse from './components/ChessCourse';
 import CommunityPage from './components/CommunityPage';
@@ -161,6 +162,14 @@ languageFlags.Swahili = '🌍';
 languageFlags.Bengali = '🇧🇩';
 languageFlags.Urdu = '🇵🇰';
 languageFlags.Persian = '🇮🇷';
+languageFlags.Croatian = '🇭🇷';
+languageFlags.Hungarian = '🇭🇺';
+languageFlags.Icelandic = '🇮🇸';
+languageFlags.Irish = '🇮🇪';
+languageFlags.Catalan = '🇦🇩';
+languageFlags.Serbian = '🇷🇸';
+languageFlags.Esperanto = '🌍';
+languageFlags.Latin = '🇻🇦';
 
 function FlagLabel({ language }: { language: Language }) {
   return (
@@ -1303,6 +1312,7 @@ const quests: Quest[] = [
   ...moreLanguageQuests,
   ...evenMoreLanguageQuests,
   ...additionalLanguageQuests,
+  ...beginnerLanguageQuests,
 ];
 const allQuests = [...quests, ...hardLanguageQuests];
 const availableLanguages: Exclude<Language, 'All'>[] = Array.from(new Set(allQuests.map((quest) => quest.language)));
