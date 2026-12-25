@@ -3023,8 +3023,8 @@ export default function App() {
             <p className="eyebrow">{t('login')}</p>
             <h2>Continue your quest.</h2>
             <GoogleAuthButton mode="login" onSignIn={() => void signInWithGoogle()} />
-            <button className="secondary" type="button" onClick={() => setShowQrLoginHelp((open) => !open)}>
-              <ButtonLabel icon={QrCode}>Login by QR</ButtonLabel>
+            <button className="secondary" type="button" onClick={() => setShowQrScanner(true)}>
+              <ButtonLabel icon={QrCode}>Scan QR to log in</ButtonLabel>
             </button>
             {showQrLoginHelp && <div className="qr-login-help" role="status">
               <strong>Log in with a QR code</strong>
@@ -3073,8 +3073,8 @@ export default function App() {
             <p className="eyebrow">{t('register')}</p>
             <h2>{t('createPlayer')}</h2>
             <GoogleAuthButton mode="register" onSignIn={() => void signInWithGoogle()} />
-            <button className="secondary" type="button" onClick={() => setShowQrLoginHelp((open) => !open)}>
-              <ButtonLabel icon={QrCode}>Login by QR</ButtonLabel>
+            <button className="secondary" type="button" onClick={() => setShowQrScanner(true)}>
+              <ButtonLabel icon={QrCode}>Scan QR to log in</ButtonLabel>
             </button>
             {showQrLoginHelp && <div className="qr-login-help" role="status">
               <strong>Log in with a QR code</strong>
