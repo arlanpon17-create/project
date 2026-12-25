@@ -43,9 +43,9 @@ Deno.serve(async (req) => {
       await admin.from('device_pairing_requests').update({ status: 'consumed', token_hash: null }).eq('id', row.id).eq('status', 'approved');
       return json({ status: 'consumed' });
     }
+    if (action === 'watch') return json({ status: row.status });
     const user = await getOwner();
     if (!user || user.id !== row.owner_user_id) return json({ error: 'Not allowed.' }, 403);
-    if (action === 'watch') return json({ status: row.status });
     if (action === 'cancel') {
       await admin.from('device_pairing_requests').update({ status: 'cancelled', token_hash: null }).eq('id', row.id);
       return json({ status: 'cancelled' });
