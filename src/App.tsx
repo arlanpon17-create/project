@@ -129,56 +129,56 @@ function ProfileAvatar({ name, imageUrl }: { name: string; imageUrl: string }) {
 }
 
 const languageFlags: Partial<Record<Language, string>> = {
-  All: '🌐',
-  Kazakh: '🇰🇿',
-  Spanish: '🇪🇸',
-  French: '🇫🇷',
-  German: '🇩🇪',
-  English: '🇬🇧',
-  Portuguese: '🇵🇹',
-  Italian: '🇮🇹',
-  Russian: '🇷🇺',
-  Japanese: '🇯🇵',
-  Chinese: '🇨🇳',
-  Korean: '🇰🇷',
-  Arabic: '🇸🇦',
-  Hindi: '🇮🇳',
-  Turkish: '🇹🇷',
-  Swedish: '🇸🇪',
-  Dutch: '🇳🇱',
-  Vietnamese: '🇻🇳',
-  Polish: '🇵🇱',
-  Greek: '🇬🇷',
-  Indonesian: '🇮🇩',
-  Thai: '🇹🇭',
-  Ukrainian: '🇺🇦',
-  Finnish: '🇫🇮',
-  Norwegian: '🇳🇴',
-  Danish: '🇩🇰',
-  Czech: '🇨🇿',
-  Romanian: '🇷🇴',
-  Hebrew: '🇮🇱',
-  Malay: '🇲🇾',
-  Filipino: '🇵🇭',
+  All: 'ðŸŒ',
+  Kazakh: 'ðŸ‡°ðŸ‡¿',
+  Spanish: 'ðŸ‡ªðŸ‡¸',
+  French: 'ðŸ‡«ðŸ‡·',
+  German: 'ðŸ‡©ðŸ‡ª',
+  English: 'ðŸ‡¬ðŸ‡§',
+  Portuguese: 'ðŸ‡µðŸ‡¹',
+  Italian: 'ðŸ‡®ðŸ‡¹',
+  Russian: 'ðŸ‡·ðŸ‡º',
+  Japanese: 'ðŸ‡¯ðŸ‡µ',
+  Chinese: 'ðŸ‡¨ðŸ‡³',
+  Korean: 'ðŸ‡°ðŸ‡·',
+  Arabic: 'ðŸ‡¸ðŸ‡¦',
+  Hindi: 'ðŸ‡®ðŸ‡³',
+  Turkish: 'ðŸ‡¹ðŸ‡·',
+  Swedish: 'ðŸ‡¸ðŸ‡ª',
+  Dutch: 'ðŸ‡³ðŸ‡±',
+  Vietnamese: 'ðŸ‡»ðŸ‡³',
+  Polish: 'ðŸ‡µðŸ‡±',
+  Greek: 'ðŸ‡¬ðŸ‡·',
+  Indonesian: 'ðŸ‡®ðŸ‡©',
+  Thai: 'ðŸ‡¹ðŸ‡­',
+  Ukrainian: 'ðŸ‡ºðŸ‡¦',
+  Finnish: 'ðŸ‡«ðŸ‡®',
+  Norwegian: 'ðŸ‡³ðŸ‡´',
+  Danish: 'ðŸ‡©ðŸ‡°',
+  Czech: 'ðŸ‡¨ðŸ‡¿',
+  Romanian: 'ðŸ‡·ðŸ‡´',
+  Hebrew: 'ðŸ‡®ðŸ‡±',
+  Malay: 'ðŸ‡²ðŸ‡¾',
+  Filipino: 'ðŸ‡µðŸ‡­',
 };
 
-languageFlags.Swahili = '🌍';
-languageFlags.Bengali = '🇧🇩';
-languageFlags.Urdu = '🇵🇰';
-languageFlags.Persian = '🇮🇷';
-languageFlags.Croatian = '🇭🇷';
-languageFlags.Hungarian = '🇭🇺';
-languageFlags.Icelandic = '🇮🇸';
-languageFlags.Irish = '🇮🇪';
-languageFlags.Catalan = '🇦🇩';
-languageFlags.Serbian = '🇷🇸';
-languageFlags.Esperanto = '🌍';
-languageFlags.Latin = '🇻🇦';
+languageFlags.Swahili = 'ðŸŒ';
+languageFlags.Bengali = 'ðŸ‡§ðŸ‡©';
+languageFlags.Urdu = 'ðŸ‡µðŸ‡°';
+languageFlags.Persian = 'ðŸ‡®ðŸ‡·';
+languageFlags.Croatian = 'ðŸ‡­ðŸ‡·';
+languageFlags.Hungarian = 'ðŸ‡­ðŸ‡º';
+languageFlags.Icelandic = 'ðŸ‡®ðŸ‡¸';
+languageFlags.Irish = 'ðŸ‡®ðŸ‡ª';
+languageFlags.Catalan = 'ðŸ‡¦ðŸ‡©';
+languageFlags.Serbian = 'ðŸ‡·ðŸ‡¸';
+languageFlags.Esperanto = 'ðŸŒ';
+languageFlags.Latin = 'ðŸ‡»ðŸ‡¦';
 
 function FlagLabel({ language }: { language: Language }) {
   return (
     <span className="flag-label">
-      <span className="language-flag" aria-hidden="true">{languageFlags[language] ?? '🌐'}</span>
+      <span className="language-flag" aria-hidden="true">{languageFlags[language] ?? 'ðŸŒ'}</span>
       <span>{language}</span>
     </span>
   );
@@ -225,9 +225,6 @@ const guestSettingsKey = 'language-quest-guest-settings';
 const interfaceLanguageKey = 'language-quest-interface-language';
 const tutorialSeenKey = 'language-quest-tutorial-seen';
 const oauthPlayerKey = 'language-quest-oauth-player';
-const googleLoginIntentKey = 'language-quest-google-login-intent';
-const googleLoginRequestKey = 'language-quest-google-login-request';
-const googleLoginEmailKey = 'language-quest-google-login-email';
 const maxHearts = 5;
 const heartRefillMs = 60 * 60 * 1000;
 const defaultLessonQuestionCount = 10;
@@ -851,7 +848,7 @@ const extraLanguageQuests: Quest[] = [
   { language: 'German', prompt: 'Choose the German word for "apple".', answer: 'apfel', options: ['apfel', 'freund', 'buch', 'luft'], hint: 'A fruit that can be red or green.', world: 'Apple Hill' },
   { language: 'German', prompt: 'What does "guten morgen" mean?', answer: 'good morning', options: ['good morning', 'good night', 'see you', 'welcome'], hint: 'A greeting at the start of the day.', world: 'Morning Gate' },
   { language: 'German', prompt: 'What does "nein" mean?', answer: 'no', options: ['no', 'yes', 'maybe', 'always'], hint: 'The opposite of ja.', world: 'No Bridge' },
-  { language: 'German', prompt: 'Translate "I am ready".', answer: 'Ich bin bereit', options: ['Ich bin bereit', 'Ich habe Hunger', 'Ich bin kalt', 'Ich bin müde'], hint: 'Prepared and ready.', world: 'Ready Tower' },
+  { language: 'German', prompt: 'Translate "I am ready".', answer: 'Ich bin bereit', options: ['Ich bin bereit', 'Ich habe Hunger', 'Ich bin kalt', 'Ich bin mÃ¼de'], hint: 'Prepared and ready.', world: 'Ready Tower' },
   { language: 'German', prompt: 'What does "rot" mean?', answer: 'red', options: ['red', 'blue', 'green', 'yellow'], hint: 'The color of fire.', world: 'Red Forest' },
   { language: 'German', prompt: 'Choose the German word for "friend".', answer: 'freund', options: ['freund', 'bruder', 'vater', 'lehrer'], hint: 'Someone you like.', world: 'Friend Hall' },
   { language: 'German', prompt: 'What does "nacht" mean?', answer: 'night', options: ['night', 'day', 'morning', 'evening'], hint: 'When the sun sets.', world: 'Night Gate' },
@@ -888,10 +885,10 @@ const extraLanguageQuests: Quest[] = [
   { language: 'English', prompt: 'Choose the opposite of "success".', answer: 'failure', options: ['failure', 'trial', 'effort', 'attempt'], hint: 'Lack of success.', world: 'Result Peak' },
 
   // Portuguese - NEW
-  { language: 'Portuguese', prompt: 'What does "olá" mean?', answer: 'hello', options: ['hello', 'goodbye', 'thank you', 'yes'], hint: 'A greeting.', world: 'Portuguese Plaza' },
+  { language: 'Portuguese', prompt: 'What does "olÃ¡" mean?', answer: 'hello', options: ['hello', 'goodbye', 'thank you', 'yes'], hint: 'A greeting.', world: 'Portuguese Plaza' },
   { language: 'Portuguese', prompt: 'Choose the Portuguese word for "water".', answer: 'agua', options: ['agua', 'pao', 'livro', 'amigo'], hint: 'You drink it.', world: 'Water Spring' },
   { language: 'Portuguese', prompt: 'Translate "thank you" into Portuguese.', answer: 'obrigado', options: ['obrigado', 'desculpe', 'por favor', 'de nada'], hint: 'A polite word after help.', world: 'Gratitude Hall' },
-  { language: 'Portuguese', prompt: 'What does "não" mean?', answer: 'no', options: ['no', 'yes', 'maybe', 'always'], hint: 'The opposite of sim.', world: 'No Gate' },
+  { language: 'Portuguese', prompt: 'What does "nÃ£o" mean?', answer: 'no', options: ['no', 'yes', 'maybe', 'always'], hint: 'The opposite of sim.', world: 'No Gate' },
   { language: 'Portuguese', prompt: 'Choose the Portuguese word for "friend".', answer: 'amigo', options: ['amigo', 'inimigo', 'primo', 'vizinho'], hint: 'Someone you trust.', world: 'Friend Path' },
   { language: 'Portuguese', prompt: 'What does "casa" mean?', answer: 'house', options: ['house', 'school', 'market', 'street'], hint: 'A place where you live.', world: 'Home Valley' },
   { language: 'Portuguese', prompt: 'Translate "good morning".', answer: 'bom dia', options: ['bom dia', 'boa noite', 'boa tarde', 'adeus'], hint: 'A daytime greeting.', world: 'Morning Light' },
@@ -902,7 +899,7 @@ const extraLanguageQuests: Quest[] = [
   { language: 'Portuguese', prompt: 'What does "escola" mean?', answer: 'school', options: ['school', 'hospital', 'market', 'church'], hint: 'A place for learning.', world: 'School Yard' },
   { language: 'Portuguese', prompt: 'Choose the Portuguese word for "dog".', answer: 'cao', options: ['cao', 'gato', 'passaro', 'peixe'], hint: 'A common pet.', world: 'Pet Corner' },
   { language: 'Portuguese', prompt: 'What does "grande" mean?', answer: 'big', options: ['big', 'small', 'medium', 'tiny'], hint: 'Not small.', world: 'Big Mountain' },
-  { language: 'Portuguese', prompt: 'Translate "good night".', answer: 'boa noite', options: ['boa noite', 'bom dia', 'boa tarde', 'até logo'], hint: 'Before sleep.', world: 'Night Rest' },
+  { language: 'Portuguese', prompt: 'Translate "good night".', answer: 'boa noite', options: ['boa noite', 'bom dia', 'boa tarde', 'atÃ© logo'], hint: 'Before sleep.', world: 'Night Rest' },
   { language: 'Portuguese', prompt: 'What does "tempo" mean?', answer: 'time', options: ['time', 'space', 'place', 'thing'], hint: 'Hours and minutes.', world: 'Time Clock' },
   { language: 'Portuguese', prompt: 'Choose the Portuguese word for "apple".', answer: 'maca', options: ['maca', 'banana', 'laranja', 'limao'], hint: 'A red or green fruit.', world: 'Orchard Lane' },
   { language: 'Portuguese', prompt: 'What does "feliz" mean?', answer: 'happy', options: ['happy', 'sad', 'angry', 'tired'], hint: 'Full of joy.', world: 'Joy Castle' },
@@ -932,118 +929,118 @@ const extraLanguageQuests: Quest[] = [
   { language: 'Italian', prompt: 'Translate "excuse me".', answer: 'scusa', options: ['scusa', 'per favore', 'prego', 'va bene'], hint: 'A polite interruption.', world: 'Polite Plaza' },
 
   // Russian - NEW
-  { language: 'Russian', prompt: 'What does "привет" (privet) mean?', answer: 'hello', options: ['hello', 'goodbye', 'thank you', 'yes'], hint: 'A casual greeting.', world: 'Russian Square' },
-  { language: 'Russian', prompt: 'Choose the Russian word for "water".', answer: 'вода (voda)', options: ['вода (voda)', 'хлеб (khleb)', 'книга (kniga)', 'друг (drug)'], hint: 'You drink it.', world: 'Water Well' },
-  { language: 'Russian', prompt: 'Translate "thank you" into Russian.', answer: 'спасибо (spasibo)', options: ['спасибо (spasibo)', 'извините (izvinite)', 'пожалуйста (pozhaluysta)', 'да (da)'], hint: 'A polite word after help.', world: 'Gratitude Hall' },
-  { language: 'Russian', prompt: 'What does "нет" (nyet) mean?', answer: 'no', options: ['no', 'yes', 'maybe', 'always'], hint: 'The opposite of да.', world: 'No Gate' },
-  { language: 'Russian', prompt: 'Choose the Russian word for "friend".', answer: 'друг (drug)', options: ['друг (drug)', 'враг (vrag)', 'брат (brat)', 'сосед (sosed)'], hint: 'Someone you trust.', world: 'Friend Path' },
-  { language: 'Russian', prompt: 'What does "дом" (dom) mean?', answer: 'house', options: ['house', 'school', 'market', 'street'], hint: 'A place where you live.', world: 'Home Valley' },
-  { language: 'Russian', prompt: 'Translate "good morning".', answer: 'доброе утро (dobroye utro)', options: ['доброе утро (dobroye utro)', 'добрый вечер (dobryy vecher)', 'спокойной ночи (spokoynoy nochi)', 'до свидания (do svidaniya)'], hint: 'A daytime greeting.', world: 'Morning Light' },
-  { language: 'Russian', prompt: 'What does "еда" (yeda) mean?', answer: 'food', options: ['food', 'water', 'air', 'fire'], hint: 'What you eat.', world: 'Kitchen Garden' },
-  { language: 'Russian', prompt: 'Choose the Russian word for "red".', answer: 'красный (krasnyy)', options: ['красный (krasnyy)', 'синий (siniy)', 'зеленый (zelenyy)', 'желтый (zheltyy)'], hint: 'The color of fire.', world: 'Red Forest' },
-  { language: 'Russian', prompt: 'What does "книга" (kniga) mean?', answer: 'book', options: ['book', 'table', 'chair', 'door'], hint: 'You read it.', world: 'Library Steps' },
-  { language: 'Russian', prompt: 'Translate "I am ready".', answer: 'Я готов (Ya gotov)', options: ['Я готов (Ya gotov)', 'Я голоден (Ya goloden)', 'Я устал (Ya ustal)', 'Я холодно (Ya kholodno)'], hint: 'Prepared and set.', world: 'Ready Gate' },
-  { language: 'Russian', prompt: 'What does "школа" (shkola) mean?', answer: 'school', options: ['school', 'hospital', 'market', 'church'], hint: 'A place for learning.', world: 'School Yard' },
-  { language: 'Russian', prompt: 'Choose the Russian word for "dog".', answer: 'собака (sobaka)', options: ['собака (sobaka)', 'кошка (koshka)', 'птица (ptitsa)', 'рыба (ryba)'], hint: 'A common pet.', world: 'Pet Corner' },
-  { language: 'Russian', prompt: 'What does "большой" (bolshoy) mean?', answer: 'big', options: ['big', 'small', 'medium', 'tiny'], hint: 'Not small.', world: 'Big Mountain' },
-  { language: 'Russian', prompt: 'Translate "good night".', answer: 'спокойной ночи (spokoynoy nochi)', options: ['спокойной ночи (spokoynoy nochi)', 'доброе утро (dobroye utro)', 'добрый вечер (dobryy vecher)', 'до встречи (do vstrechi)'], hint: 'Before sleep.', world: 'Night Rest' },
-  { language: 'Russian', prompt: 'What does "время" (vremya) mean?', answer: 'time', options: ['time', 'space', 'place', 'thing'], hint: 'Hours and minutes.', world: 'Time Clock' },
-  { language: 'Russian', prompt: 'Choose the Russian word for "apple".', answer: 'яблоко (yabloko)', options: ['яблоко (yabloko)', 'банан (banan)', 'апельсин (apelsin)', 'лимон (limon)'], hint: 'A red or green fruit.', world: 'Orchard Lane' },
-  { language: 'Russian', prompt: 'What does "счастливый" (schastlivyy) mean?', answer: 'happy', options: ['happy', 'sad', 'angry', 'tired'], hint: 'Full of joy.', world: 'Joy Castle' },
-  { language: 'Russian', prompt: 'Translate "I love it".', answer: 'Я люблю это (Ya lyublyu eto)', options: ['Я люблю это (Ya lyublyu eto)', 'Я ненавижу (Ya nenavizhу)', 'Мне нравится (Mne nravitsa)', 'Я боюсь (Ya boyus)'], hint: 'You adore something.', world: 'Love Temple' },
-  { language: 'Russian', prompt: 'Translate "excuse me".', answer: 'извините (izvinite)', options: ['извините (izvinite)', 'пожалуйста (pozhaluysta)', 'пожалуйста (pozhaluysta)', 'все хорошо (vse khorosho)'], hint: 'A polite interruption.', world: 'Polite Plaza' },
+  { language: 'Russian', prompt: 'What does "Ð¿Ñ€Ð¸Ð²ÐµÑ‚" (privet) mean?', answer: 'hello', options: ['hello', 'goodbye', 'thank you', 'yes'], hint: 'A casual greeting.', world: 'Russian Square' },
+  { language: 'Russian', prompt: 'Choose the Russian word for "water".', answer: 'Ð²Ð¾Ð´Ð° (voda)', options: ['Ð²Ð¾Ð´Ð° (voda)', 'Ñ…Ð»ÐµÐ± (khleb)', 'ÐºÐ½Ð¸Ð³Ð° (kniga)', 'Ð´Ñ€ÑƒÐ³ (drug)'], hint: 'You drink it.', world: 'Water Well' },
+  { language: 'Russian', prompt: 'Translate "thank you" into Russian.', answer: 'ÑÐ¿Ð°ÑÐ¸Ð±Ð¾ (spasibo)', options: ['ÑÐ¿Ð°ÑÐ¸Ð±Ð¾ (spasibo)', 'Ð¸Ð·Ð²Ð¸Ð½Ð¸Ñ‚Ðµ (izvinite)', 'Ð¿Ð¾Ð¶Ð°Ð»ÑƒÐ¹ÑÑ‚Ð° (pozhaluysta)', 'Ð´Ð° (da)'], hint: 'A polite word after help.', world: 'Gratitude Hall' },
+  { language: 'Russian', prompt: 'What does "Ð½ÐµÑ‚" (nyet) mean?', answer: 'no', options: ['no', 'yes', 'maybe', 'always'], hint: 'The opposite of Ð´Ð°.', world: 'No Gate' },
+  { language: 'Russian', prompt: 'Choose the Russian word for "friend".', answer: 'Ð´Ñ€ÑƒÐ³ (drug)', options: ['Ð´Ñ€ÑƒÐ³ (drug)', 'Ð²Ñ€Ð°Ð³ (vrag)', 'Ð±Ñ€Ð°Ñ‚ (brat)', 'ÑÐ¾ÑÐµÐ´ (sosed)'], hint: 'Someone you trust.', world: 'Friend Path' },
+  { language: 'Russian', prompt: 'What does "Ð´Ð¾Ð¼" (dom) mean?', answer: 'house', options: ['house', 'school', 'market', 'street'], hint: 'A place where you live.', world: 'Home Valley' },
+  { language: 'Russian', prompt: 'Translate "good morning".', answer: 'Ð´Ð¾Ð±Ñ€Ð¾Ðµ ÑƒÑ‚Ñ€Ð¾ (dobroye utro)', options: ['Ð´Ð¾Ð±Ñ€Ð¾Ðµ ÑƒÑ‚Ñ€Ð¾ (dobroye utro)', 'Ð´Ð¾Ð±Ñ€Ñ‹Ð¹ Ð²ÐµÑ‡ÐµÑ€ (dobryy vecher)', 'ÑÐ¿Ð¾ÐºÐ¾Ð¹Ð½Ð¾Ð¹ Ð½Ð¾Ñ‡Ð¸ (spokoynoy nochi)', 'Ð´Ð¾ ÑÐ²Ð¸Ð´Ð°Ð½Ð¸Ñ (do svidaniya)'], hint: 'A daytime greeting.', world: 'Morning Light' },
+  { language: 'Russian', prompt: 'What does "ÐµÐ´Ð°" (yeda) mean?', answer: 'food', options: ['food', 'water', 'air', 'fire'], hint: 'What you eat.', world: 'Kitchen Garden' },
+  { language: 'Russian', prompt: 'Choose the Russian word for "red".', answer: 'ÐºÑ€Ð°ÑÐ½Ñ‹Ð¹ (krasnyy)', options: ['ÐºÑ€Ð°ÑÐ½Ñ‹Ð¹ (krasnyy)', 'ÑÐ¸Ð½Ð¸Ð¹ (siniy)', 'Ð·ÐµÐ»ÐµÐ½Ñ‹Ð¹ (zelenyy)', 'Ð¶ÐµÐ»Ñ‚Ñ‹Ð¹ (zheltyy)'], hint: 'The color of fire.', world: 'Red Forest' },
+  { language: 'Russian', prompt: 'What does "ÐºÐ½Ð¸Ð³Ð°" (kniga) mean?', answer: 'book', options: ['book', 'table', 'chair', 'door'], hint: 'You read it.', world: 'Library Steps' },
+  { language: 'Russian', prompt: 'Translate "I am ready".', answer: 'Ð¯ Ð³Ð¾Ñ‚Ð¾Ð² (Ya gotov)', options: ['Ð¯ Ð³Ð¾Ñ‚Ð¾Ð² (Ya gotov)', 'Ð¯ Ð³Ð¾Ð»Ð¾Ð´ÐµÐ½ (Ya goloden)', 'Ð¯ ÑƒÑÑ‚Ð°Ð» (Ya ustal)', 'Ð¯ Ñ…Ð¾Ð»Ð¾Ð´Ð½Ð¾ (Ya kholodno)'], hint: 'Prepared and set.', world: 'Ready Gate' },
+  { language: 'Russian', prompt: 'What does "ÑˆÐºÐ¾Ð»Ð°" (shkola) mean?', answer: 'school', options: ['school', 'hospital', 'market', 'church'], hint: 'A place for learning.', world: 'School Yard' },
+  { language: 'Russian', prompt: 'Choose the Russian word for "dog".', answer: 'ÑÐ¾Ð±Ð°ÐºÐ° (sobaka)', options: ['ÑÐ¾Ð±Ð°ÐºÐ° (sobaka)', 'ÐºÐ¾ÑˆÐºÐ° (koshka)', 'Ð¿Ñ‚Ð¸Ñ†Ð° (ptitsa)', 'Ñ€Ñ‹Ð±Ð° (ryba)'], hint: 'A common pet.', world: 'Pet Corner' },
+  { language: 'Russian', prompt: 'What does "Ð±Ð¾Ð»ÑŒÑˆÐ¾Ð¹" (bolshoy) mean?', answer: 'big', options: ['big', 'small', 'medium', 'tiny'], hint: 'Not small.', world: 'Big Mountain' },
+  { language: 'Russian', prompt: 'Translate "good night".', answer: 'ÑÐ¿Ð¾ÐºÐ¾Ð¹Ð½Ð¾Ð¹ Ð½Ð¾Ñ‡Ð¸ (spokoynoy nochi)', options: ['ÑÐ¿Ð¾ÐºÐ¾Ð¹Ð½Ð¾Ð¹ Ð½Ð¾Ñ‡Ð¸ (spokoynoy nochi)', 'Ð´Ð¾Ð±Ñ€Ð¾Ðµ ÑƒÑ‚Ñ€Ð¾ (dobroye utro)', 'Ð´Ð¾Ð±Ñ€Ñ‹Ð¹ Ð²ÐµÑ‡ÐµÑ€ (dobryy vecher)', 'Ð´Ð¾ Ð²ÑÑ‚Ñ€ÐµÑ‡Ð¸ (do vstrechi)'], hint: 'Before sleep.', world: 'Night Rest' },
+  { language: 'Russian', prompt: 'What does "Ð²Ñ€ÐµÐ¼Ñ" (vremya) mean?', answer: 'time', options: ['time', 'space', 'place', 'thing'], hint: 'Hours and minutes.', world: 'Time Clock' },
+  { language: 'Russian', prompt: 'Choose the Russian word for "apple".', answer: 'ÑÐ±Ð»Ð¾ÐºÐ¾ (yabloko)', options: ['ÑÐ±Ð»Ð¾ÐºÐ¾ (yabloko)', 'Ð±Ð°Ð½Ð°Ð½ (banan)', 'Ð°Ð¿ÐµÐ»ÑŒÑÐ¸Ð½ (apelsin)', 'Ð»Ð¸Ð¼Ð¾Ð½ (limon)'], hint: 'A red or green fruit.', world: 'Orchard Lane' },
+  { language: 'Russian', prompt: 'What does "ÑÑ‡Ð°ÑÑ‚Ð»Ð¸Ð²Ñ‹Ð¹" (schastlivyy) mean?', answer: 'happy', options: ['happy', 'sad', 'angry', 'tired'], hint: 'Full of joy.', world: 'Joy Castle' },
+  { language: 'Russian', prompt: 'Translate "I love it".', answer: 'Ð¯ Ð»ÑŽÐ±Ð»ÑŽ ÑÑ‚Ð¾ (Ya lyublyu eto)', options: ['Ð¯ Ð»ÑŽÐ±Ð»ÑŽ ÑÑ‚Ð¾ (Ya lyublyu eto)', 'Ð¯ Ð½ÐµÐ½Ð°Ð²Ð¸Ð¶Ñƒ (Ya nenavizhÑƒ)', 'ÐœÐ½Ðµ Ð½Ñ€Ð°Ð²Ð¸Ñ‚ÑÑ (Mne nravitsa)', 'Ð¯ Ð±Ð¾ÑŽÑÑŒ (Ya boyus)'], hint: 'You adore something.', world: 'Love Temple' },
+  { language: 'Russian', prompt: 'Translate "excuse me".', answer: 'Ð¸Ð·Ð²Ð¸Ð½Ð¸Ñ‚Ðµ (izvinite)', options: ['Ð¸Ð·Ð²Ð¸Ð½Ð¸Ñ‚Ðµ (izvinite)', 'Ð¿Ð¾Ð¶Ð°Ð»ÑƒÐ¹ÑÑ‚Ð° (pozhaluysta)', 'Ð¿Ð¾Ð¶Ð°Ð»ÑƒÐ¹ÑÑ‚Ð° (pozhaluysta)', 'Ð²ÑÐµ Ñ…Ð¾Ñ€Ð¾ÑˆÐ¾ (vse khorosho)'], hint: 'A polite interruption.', world: 'Polite Plaza' },
 
   // Japanese - NEW
-  { language: 'Japanese', prompt: 'What does "こんにちは" (konnichiha) mean?', answer: 'hello', options: ['hello', 'goodbye', 'thank you', 'yes'], hint: 'A polite greeting.', world: 'Japanese Garden' },
-  { language: 'Japanese', prompt: 'Choose the Japanese word for "water".', answer: '水 (mizu)', options: ['水 (mizu)', 'パン (pan)', '本 (hon)', '友達 (tomodachi)'], hint: 'You drink it.', world: 'Water Temple' },
-  { language: 'Japanese', prompt: 'Translate "thank you" into Japanese.', answer: 'ありがとう (arigatou)', options: ['ありがとう (arigatou)', 'すみません (sumimasen)', 'お願いします (onegaishimasu)', 'はい (hai)'], hint: 'A polite word after help.', world: 'Gratitude Shrine' },
-  { language: 'Japanese', prompt: 'What does "いいえ" (iie) mean?', answer: 'no', options: ['no', 'yes', 'maybe', 'never'], hint: 'The opposite of はい.', world: 'No Tower' },
-  { language: 'Japanese', prompt: 'Choose the Japanese word for "friend".', answer: '友達 (tomodachi)', options: ['友達 (tomodachi)', '敵 (teki)', '兄弟 (kyoudai)', '隣人 (rinjin)'], hint: 'Someone you trust.', world: 'Friend Path' },
-  { language: 'Japanese', prompt: 'What does "家" (ie) mean?', answer: 'house', options: ['house', 'school', 'market', 'street'], hint: 'A place where you live.', world: 'Home Valley' },
-  { language: 'Japanese', prompt: 'Translate "good morning".', answer: 'おはよう (ohayou)', options: ['おはよう (ohayou)', 'こんばんは (konbanha)', 'おやすみなさい (oyasuminasai)', 'さようなら (sayounara)'], hint: 'A daytime greeting.', world: 'Morning Light' },
-  { language: 'Japanese', prompt: 'What does "食べ物" (tabemono) mean?', answer: 'food', options: ['food', 'water', 'air', 'fire'], hint: 'What you eat.', world: 'Kitchen Garden' },
-  { language: 'Japanese', prompt: 'Choose the Japanese word for "red".', answer: '赤 (aka)', options: ['赤 (aka)', '青 (ao)', '緑 (midori)', '黄色 (kiiro)'], hint: 'The color of fire.', world: 'Red Square' },
-  { language: 'Japanese', prompt: 'What does "本" (hon) mean?', answer: 'book', options: ['book', 'table', 'chair', 'door'], hint: 'You read it.', world: 'Library Steps' },
+  { language: 'Japanese', prompt: 'What does "ã“ã‚“ã«ã¡ã¯" (konnichiha) mean?', answer: 'hello', options: ['hello', 'goodbye', 'thank you', 'yes'], hint: 'A polite greeting.', world: 'Japanese Garden' },
+  { language: 'Japanese', prompt: 'Choose the Japanese word for "water".', answer: 'æ°´ (mizu)', options: ['æ°´ (mizu)', 'ãƒ‘ãƒ³ (pan)', 'æœ¬ (hon)', 'å‹é” (tomodachi)'], hint: 'You drink it.', world: 'Water Temple' },
+  { language: 'Japanese', prompt: 'Translate "thank you" into Japanese.', answer: 'ã‚ã‚ŠãŒã¨ã† (arigatou)', options: ['ã‚ã‚ŠãŒã¨ã† (arigatou)', 'ã™ã¿ã¾ã›ã‚“ (sumimasen)', 'ãŠé¡˜ã„ã—ã¾ã™ (onegaishimasu)', 'ã¯ã„ (hai)'], hint: 'A polite word after help.', world: 'Gratitude Shrine' },
+  { language: 'Japanese', prompt: 'What does "ã„ã„ãˆ" (iie) mean?', answer: 'no', options: ['no', 'yes', 'maybe', 'never'], hint: 'The opposite of ã¯ã„.', world: 'No Tower' },
+  { language: 'Japanese', prompt: 'Choose the Japanese word for "friend".', answer: 'å‹é” (tomodachi)', options: ['å‹é” (tomodachi)', 'æ•µ (teki)', 'å…„å¼Ÿ (kyoudai)', 'éš£äºº (rinjin)'], hint: 'Someone you trust.', world: 'Friend Path' },
+  { language: 'Japanese', prompt: 'What does "å®¶" (ie) mean?', answer: 'house', options: ['house', 'school', 'market', 'street'], hint: 'A place where you live.', world: 'Home Valley' },
+  { language: 'Japanese', prompt: 'Translate "good morning".', answer: 'ãŠã¯ã‚ˆã† (ohayou)', options: ['ãŠã¯ã‚ˆã† (ohayou)', 'ã“ã‚“ã°ã‚“ã¯ (konbanha)', 'ãŠã‚„ã™ã¿ãªã•ã„ (oyasuminasai)', 'ã•ã‚ˆã†ãªã‚‰ (sayounara)'], hint: 'A daytime greeting.', world: 'Morning Light' },
+  { language: 'Japanese', prompt: 'What does "é£Ÿã¹ç‰©" (tabemono) mean?', answer: 'food', options: ['food', 'water', 'air', 'fire'], hint: 'What you eat.', world: 'Kitchen Garden' },
+  { language: 'Japanese', prompt: 'Choose the Japanese word for "red".', answer: 'èµ¤ (aka)', options: ['èµ¤ (aka)', 'é’ (ao)', 'ç·‘ (midori)', 'é»„è‰² (kiiro)'], hint: 'The color of fire.', world: 'Red Square' },
+  { language: 'Japanese', prompt: 'What does "æœ¬" (hon) mean?', answer: 'book', options: ['book', 'table', 'chair', 'door'], hint: 'You read it.', world: 'Library Steps' },
   { language: 'Japanese', prompt: 'Translate "I am ready".', answer: 'I\'m ready (Junbi dekita)', options: ['I\'m ready (Junbi dekita)', 'I\'m hungry (Onaka suite iru)', 'I\'m tired (Tsukarete iru)', 'I\'m cold (Samui)'], hint: 'Prepared and set.', world: 'Ready Gate' },
-  { language: 'Japanese', prompt: 'What does "学校" (gakkou) mean?', answer: 'school', options: ['school', 'hospital', 'market', 'church'], hint: 'A place for learning.', world: 'School Yard' },
-  { language: 'Japanese', prompt: 'Choose the Japanese word for "dog".', answer: '犬 (inu)', options: ['犬 (inu)', '猫 (neko)', '鳥 (tori)', '魚 (sakana)'], hint: 'A common pet.', world: 'Pet Corner' },
-  { language: 'Japanese', prompt: 'What does "大きい" (ookii) mean?', answer: 'big', options: ['big', 'small', 'medium', 'tiny'], hint: 'Not small.', world: 'Big Mountain' },
-  { language: 'Japanese', prompt: 'Translate "good night".', answer: 'おやすみなさい (oyasuminasai)', options: ['おやすみなさい (oyasuminasai)', 'おはよう (ohayou)', 'こんばんは (konbanha)', 'また明日 (mata ashita)'], hint: 'Before sleep.', world: 'Night Rest' },
-  { language: 'Japanese', prompt: 'What does "時間" (jikan) mean?', answer: 'time', options: ['time', 'space', 'place', 'thing'], hint: 'Hours and minutes.', world: 'Time Clock' },
-  { language: 'Japanese', prompt: 'Choose the Japanese word for "apple".', answer: 'リンゴ (ringo)', options: ['リンゴ (ringo)', 'バナナ (banana)', 'オレンジ (orenji)', 'レモン (remon)'], hint: 'A red or green fruit.', world: 'Orchard Lane' },
-  { language: 'Japanese', prompt: 'What does "幸せ" (shiawase) mean?', answer: 'happy', options: ['happy', 'sad', 'angry', 'tired'], hint: 'Full of joy.', world: 'Joy Castle' },
-  { language: 'Japanese', prompt: 'Translate "I love it".', answer: '大好き (daisuki)', options: ['大好き (daisuki)', 'キライ (kirai)', '好き (suki)', '怖い (kowai)'], hint: 'You adore something.', world: 'Love Temple' },
-  { language: 'Japanese', prompt: 'Translate "excuse me".', answer: 'すみません (sumimasen)', options: ['すみません (sumimasen)', 'お願いします (onegaishimasu)', 'どうぞ (douzo)', 'いいえ (iie)'], hint: 'A polite interruption.', world: 'Polite Plaza' },
+  { language: 'Japanese', prompt: 'What does "å­¦æ ¡" (gakkou) mean?', answer: 'school', options: ['school', 'hospital', 'market', 'church'], hint: 'A place for learning.', world: 'School Yard' },
+  { language: 'Japanese', prompt: 'Choose the Japanese word for "dog".', answer: 'çŠ¬ (inu)', options: ['çŠ¬ (inu)', 'çŒ« (neko)', 'é³¥ (tori)', 'é­š (sakana)'], hint: 'A common pet.', world: 'Pet Corner' },
+  { language: 'Japanese', prompt: 'What does "å¤§ãã„" (ookii) mean?', answer: 'big', options: ['big', 'small', 'medium', 'tiny'], hint: 'Not small.', world: 'Big Mountain' },
+  { language: 'Japanese', prompt: 'Translate "good night".', answer: 'ãŠã‚„ã™ã¿ãªã•ã„ (oyasuminasai)', options: ['ãŠã‚„ã™ã¿ãªã•ã„ (oyasuminasai)', 'ãŠã¯ã‚ˆã† (ohayou)', 'ã“ã‚“ã°ã‚“ã¯ (konbanha)', 'ã¾ãŸæ˜Žæ—¥ (mata ashita)'], hint: 'Before sleep.', world: 'Night Rest' },
+  { language: 'Japanese', prompt: 'What does "æ™‚é–“" (jikan) mean?', answer: 'time', options: ['time', 'space', 'place', 'thing'], hint: 'Hours and minutes.', world: 'Time Clock' },
+  { language: 'Japanese', prompt: 'Choose the Japanese word for "apple".', answer: 'ãƒªãƒ³ã‚´ (ringo)', options: ['ãƒªãƒ³ã‚´ (ringo)', 'ãƒãƒŠãƒŠ (banana)', 'ã‚ªãƒ¬ãƒ³ã‚¸ (orenji)', 'ãƒ¬ãƒ¢ãƒ³ (remon)'], hint: 'A red or green fruit.', world: 'Orchard Lane' },
+  { language: 'Japanese', prompt: 'What does "å¹¸ã›" (shiawase) mean?', answer: 'happy', options: ['happy', 'sad', 'angry', 'tired'], hint: 'Full of joy.', world: 'Joy Castle' },
+  { language: 'Japanese', prompt: 'Translate "I love it".', answer: 'å¤§å¥½ã (daisuki)', options: ['å¤§å¥½ã (daisuki)', 'ã‚­ãƒ©ã‚¤ (kirai)', 'å¥½ã (suki)', 'æ€–ã„ (kowai)'], hint: 'You adore something.', world: 'Love Temple' },
+  { language: 'Japanese', prompt: 'Translate "excuse me".', answer: 'ã™ã¿ã¾ã›ã‚“ (sumimasen)', options: ['ã™ã¿ã¾ã›ã‚“ (sumimasen)', 'ãŠé¡˜ã„ã—ã¾ã™ (onegaishimasu)', 'ã©ã†ãž (douzo)', 'ã„ã„ãˆ (iie)'], hint: 'A polite interruption.', world: 'Polite Plaza' },
 
   // Chinese - NEW
-  { language: 'Chinese', prompt: 'What does "你好" (nǐ hǎo) mean?', answer: 'hello', options: ['hello', 'goodbye', 'thank you', 'yes'], hint: 'A polite greeting.', world: 'Chinese Plaza' },
-  { language: 'Chinese', prompt: 'Choose the Chinese word for "water".', answer: '水 (shuǐ)', options: ['水 (shuǐ)', '面包 (miànbāo)', '书 (shū)', '朋友 (péngyou)'], hint: 'You drink it.', world: 'Water Dragon' },
-  { language: 'Chinese', prompt: 'Translate "thank you" into Chinese.', answer: '谢谢 (xièxie)', options: ['谢谢 (xièxie)', '对不起 (duìbùqǐ)', '请 (qǐng)', '是 (shì)'], hint: 'A polite word after help.', world: 'Gratitude Hall' },
-  { language: 'Chinese', prompt: 'What does "不" (bù) mean?', answer: 'no', options: ['no', 'yes', 'maybe', 'never'], hint: 'The opposite of 是.', world: 'No Tower' },
-  { language: 'Chinese', prompt: 'Choose the Chinese word for "friend".', answer: '朋友 (péngyou)', options: ['朋友 (péngyou)', '敌人 (díren)', '兄弟 (xiōngdi)', '邻居 (línjū)'], hint: 'Someone you trust.', world: 'Friend Path' },
-  { language: 'Chinese', prompt: 'What does "房子" (fángzi) mean?', answer: 'house', options: ['house', 'school', 'market', 'street'], hint: 'A place where you live.', world: 'Home Valley' },
-  { language: 'Chinese', prompt: 'Translate "good morning".', answer: '早上好 (zǎoshang hǎo)', options: ['早上好 (zǎoshang hǎo)', '晚上好 (wǎnshang hǎo)', '晚安 (wǎn\'ān)', '再见 (zàijiàn)'], hint: 'A daytime greeting.', world: 'Morning Light' },
-  { language: 'Chinese', prompt: 'What does "食物" (shíwù) mean?', answer: 'food', options: ['food', 'water', 'air', 'fire'], hint: 'What you eat.', world: 'Kitchen Garden' },
-  { language: 'Chinese', prompt: 'Choose the Chinese word for "red".', answer: '红色 (hóngse)', options: ['红色 (hóngse)', '蓝色 (lánsè)', '绿色 (lǜsè)', '黄色 (huángsè)'], hint: 'The color of fire.', world: 'Red Square' },
-  { language: 'Chinese', prompt: 'What does "书" (shū) mean?', answer: 'book', options: ['book', 'table', 'chair', 'door'], hint: 'You read it.', world: 'Library Steps' },
-  { language: 'Chinese', prompt: 'Translate "I am ready".', answer: '我准备好了 (Wǒ zhǔnbèi hǎo le)', options: ['我准备好了 (Wǒ zhǔnbèi hǎo le)', '我饿了 (Wǒ è le)', '我累了 (Wǒ lèi le)', '我冷 (Wǒ lěng)'], hint: 'Prepared and set.', world: 'Ready Gate' },
-  { language: 'Chinese', prompt: 'What does "学校" (xuéxiào) mean?', answer: 'school', options: ['school', 'hospital', 'market', 'church'], hint: 'A place for learning.', world: 'School Yard' },
-  { language: 'Chinese', prompt: 'Choose the Chinese word for "dog".', answer: '狗 (gǒu)', options: ['狗 (gǒu)', '猫 (māo)', '鸟 (niǎo)', '鱼 (yú)'], hint: 'A common pet.', world: 'Pet Corner' },
-  { language: 'Chinese', prompt: 'What does "大" (dà) mean?', answer: 'big', options: ['big', 'small', 'medium', 'tiny'], hint: 'Not small.', world: 'Big Mountain' },
-  { language: 'Chinese', prompt: 'Translate "good night".', answer: '晚安 (wǎn\'ān)', options: ['晚安 (wǎn\'ān)', '早上好 (zǎoshang hǎo)', '晚上好 (wǎnshang hǎo)', '明天见 (míngtiān jiàn)'], hint: 'Before sleep.', world: 'Night Rest' },
-  { language: 'Chinese', prompt: 'What does "时间" (shíjiān) mean?', answer: 'time', options: ['time', 'space', 'place', 'thing'], hint: 'Hours and minutes.', world: 'Time Clock' },
-  { language: 'Chinese', prompt: 'Choose the Chinese word for "apple".', answer: '苹果 (píngguǒ)', options: ['苹果 (píngguǒ)', '香蕉 (xiāngjiāo)', '橙子 (chéngzi)', '柠檬 (níngméng)'], hint: 'A red or green fruit.', world: 'Orchard Lane' },
-  { language: 'Chinese', prompt: 'What does "快乐" (kuàilè) mean?', answer: 'happy', options: ['happy', 'sad', 'angry', 'tired'], hint: 'Full of joy.', world: 'Joy Castle' },
-  { language: 'Chinese', prompt: 'Translate "I love it".', answer: '我喜欢它 (Wǒ xǐhuān tā)', options: ['我喜欢它 (Wǒ xǐhuān tā)', '我讨厌它 (Wǒ tǎoyàn tā)', '我喜欢 (Wǒ xǐhuān)', '我害怕 (Wǒ hàipà)'], hint: 'You adore something.', world: 'Love Temple' },
-  { language: 'Chinese', prompt: 'Translate "excuse me".', answer: '对不起 (duìbùqǐ)', options: ['对不起 (duìbùqǐ)', '请 (qǐng)', '好的 (hǎo de)', '没关系 (méi guānxi)'], hint: 'A polite interruption.', world: 'Polite Plaza' },
+  { language: 'Chinese', prompt: 'What does "ä½ å¥½" (nÇ hÇŽo) mean?', answer: 'hello', options: ['hello', 'goodbye', 'thank you', 'yes'], hint: 'A polite greeting.', world: 'Chinese Plaza' },
+  { language: 'Chinese', prompt: 'Choose the Chinese word for "water".', answer: 'æ°´ (shuÇ)', options: ['æ°´ (shuÇ)', 'é¢åŒ… (miÃ nbÄo)', 'ä¹¦ (shÅ«)', 'æœ‹å‹ (pÃ©ngyou)'], hint: 'You drink it.', world: 'Water Dragon' },
+  { language: 'Chinese', prompt: 'Translate "thank you" into Chinese.', answer: 'è°¢è°¢ (xiÃ¨xie)', options: ['è°¢è°¢ (xiÃ¨xie)', 'å¯¹ä¸èµ· (duÃ¬bÃ¹qÇ)', 'è¯· (qÇng)', 'æ˜¯ (shÃ¬)'], hint: 'A polite word after help.', world: 'Gratitude Hall' },
+  { language: 'Chinese', prompt: 'What does "ä¸" (bÃ¹) mean?', answer: 'no', options: ['no', 'yes', 'maybe', 'never'], hint: 'The opposite of æ˜¯.', world: 'No Tower' },
+  { language: 'Chinese', prompt: 'Choose the Chinese word for "friend".', answer: 'æœ‹å‹ (pÃ©ngyou)', options: ['æœ‹å‹ (pÃ©ngyou)', 'æ•Œäºº (dÃ­ren)', 'å…„å¼Ÿ (xiÅngdi)', 'é‚»å±… (lÃ­njÅ«)'], hint: 'Someone you trust.', world: 'Friend Path' },
+  { language: 'Chinese', prompt: 'What does "æˆ¿å­" (fÃ¡ngzi) mean?', answer: 'house', options: ['house', 'school', 'market', 'street'], hint: 'A place where you live.', world: 'Home Valley' },
+  { language: 'Chinese', prompt: 'Translate "good morning".', answer: 'æ—©ä¸Šå¥½ (zÇŽoshang hÇŽo)', options: ['æ—©ä¸Šå¥½ (zÇŽoshang hÇŽo)', 'æ™šä¸Šå¥½ (wÇŽnshang hÇŽo)', 'æ™šå®‰ (wÇŽn\'Än)', 'å†è§ (zÃ ijiÃ n)'], hint: 'A daytime greeting.', world: 'Morning Light' },
+  { language: 'Chinese', prompt: 'What does "é£Ÿç‰©" (shÃ­wÃ¹) mean?', answer: 'food', options: ['food', 'water', 'air', 'fire'], hint: 'What you eat.', world: 'Kitchen Garden' },
+  { language: 'Chinese', prompt: 'Choose the Chinese word for "red".', answer: 'çº¢è‰² (hÃ³ngse)', options: ['çº¢è‰² (hÃ³ngse)', 'è“è‰² (lÃ¡nsÃ¨)', 'ç»¿è‰² (lÇœsÃ¨)', 'é»„è‰² (huÃ¡ngsÃ¨)'], hint: 'The color of fire.', world: 'Red Square' },
+  { language: 'Chinese', prompt: 'What does "ä¹¦" (shÅ«) mean?', answer: 'book', options: ['book', 'table', 'chair', 'door'], hint: 'You read it.', world: 'Library Steps' },
+  { language: 'Chinese', prompt: 'Translate "I am ready".', answer: 'æˆ‘å‡†å¤‡å¥½äº† (WÇ’ zhÇ”nbÃ¨i hÇŽo le)', options: ['æˆ‘å‡†å¤‡å¥½äº† (WÇ’ zhÇ”nbÃ¨i hÇŽo le)', 'æˆ‘é¥¿äº† (WÇ’ Ã¨ le)', 'æˆ‘ç´¯äº† (WÇ’ lÃ¨i le)', 'æˆ‘å†· (WÇ’ lÄ›ng)'], hint: 'Prepared and set.', world: 'Ready Gate' },
+  { language: 'Chinese', prompt: 'What does "å­¦æ ¡" (xuÃ©xiÃ o) mean?', answer: 'school', options: ['school', 'hospital', 'market', 'church'], hint: 'A place for learning.', world: 'School Yard' },
+  { language: 'Chinese', prompt: 'Choose the Chinese word for "dog".', answer: 'ç‹— (gÇ’u)', options: ['ç‹— (gÇ’u)', 'çŒ« (mÄo)', 'é¸Ÿ (niÇŽo)', 'é±¼ (yÃº)'], hint: 'A common pet.', world: 'Pet Corner' },
+  { language: 'Chinese', prompt: 'What does "å¤§" (dÃ ) mean?', answer: 'big', options: ['big', 'small', 'medium', 'tiny'], hint: 'Not small.', world: 'Big Mountain' },
+  { language: 'Chinese', prompt: 'Translate "good night".', answer: 'æ™šå®‰ (wÇŽn\'Än)', options: ['æ™šå®‰ (wÇŽn\'Än)', 'æ—©ä¸Šå¥½ (zÇŽoshang hÇŽo)', 'æ™šä¸Šå¥½ (wÇŽnshang hÇŽo)', 'æ˜Žå¤©è§ (mÃ­ngtiÄn jiÃ n)'], hint: 'Before sleep.', world: 'Night Rest' },
+  { language: 'Chinese', prompt: 'What does "æ—¶é—´" (shÃ­jiÄn) mean?', answer: 'time', options: ['time', 'space', 'place', 'thing'], hint: 'Hours and minutes.', world: 'Time Clock' },
+  { language: 'Chinese', prompt: 'Choose the Chinese word for "apple".', answer: 'è‹¹æžœ (pÃ­ngguÇ’)', options: ['è‹¹æžœ (pÃ­ngguÇ’)', 'é¦™è•‰ (xiÄngjiÄo)', 'æ©™å­ (chÃ©ngzi)', 'æŸ æª¬ (nÃ­ngmÃ©ng)'], hint: 'A red or green fruit.', world: 'Orchard Lane' },
+  { language: 'Chinese', prompt: 'What does "å¿«ä¹" (kuÃ ilÃ¨) mean?', answer: 'happy', options: ['happy', 'sad', 'angry', 'tired'], hint: 'Full of joy.', world: 'Joy Castle' },
+  { language: 'Chinese', prompt: 'Translate "I love it".', answer: 'æˆ‘å–œæ¬¢å®ƒ (WÇ’ xÇhuÄn tÄ)', options: ['æˆ‘å–œæ¬¢å®ƒ (WÇ’ xÇhuÄn tÄ)', 'æˆ‘è®¨åŽŒå®ƒ (WÇ’ tÇŽoyÃ n tÄ)', 'æˆ‘å–œæ¬¢ (WÇ’ xÇhuÄn)', 'æˆ‘å®³æ€• (WÇ’ hÃ ipÃ )'], hint: 'You adore something.', world: 'Love Temple' },
+  { language: 'Chinese', prompt: 'Translate "excuse me".', answer: 'å¯¹ä¸èµ· (duÃ¬bÃ¹qÇ)', options: ['å¯¹ä¸èµ· (duÃ¬bÃ¹qÇ)', 'è¯· (qÇng)', 'å¥½çš„ (hÇŽo de)', 'æ²¡å…³ç³» (mÃ©i guÄnxi)'], hint: 'A polite interruption.', world: 'Polite Plaza' },
 
   // Korean - NEW
-  { language: 'Korean', prompt: 'What does "안녕하세요" (annyeonghaseyo) mean?', answer: 'hello', options: ['hello', 'goodbye', 'thank you', 'yes'], hint: 'A polite greeting.', world: 'Korean Gate' },
-  { language: 'Korean', prompt: 'Choose the Korean word for "water".', answer: '물 (mul)', options: ['물 (mul)', '빵 (ppang)', '책 (chaek)', '친구 (chingu)'], hint: 'You drink it.', world: 'Water Spring' },
-  { language: 'Korean', prompt: 'Translate "thank you" into Korean.', answer: '감사합니다 (gamsahamnida)', options: ['감사합니다 (gamsahamnida)', '죄송합니다 (joeseonghamnida)', '부탁합니다 (butakhamnida)', '예 (ye)'], hint: 'A polite word after help.', world: 'Gratitude Hall' },
-  { language: 'Korean', prompt: 'What does "아니요" (aniyo) mean?', answer: 'no', options: ['no', 'yes', 'maybe', 'never'], hint: 'The opposite of 예.', world: 'No Tower' },
-  { language: 'Korean', prompt: 'Choose the Korean word for "friend".', answer: '친구 (chingu)', options: ['친구 (chingu)', '적 (jeok)', '형제 (hyungje)', '이웃 (iut)'], hint: 'Someone you trust.', world: 'Friend Path' },
-  { language: 'Korean', prompt: 'What does "집" (jip) mean?', answer: 'house', options: ['house', 'school', 'market', 'street'], hint: 'A place where you live.', world: 'Home Valley' },
-  { language: 'Korean', prompt: 'Translate "good morning".', answer: '좋은 아침 (joeun achim)', options: ['좋은 아침 (joeun achim)', '좋은 저녁 (joeun jeonyeok)', '안녕히 주무세요 (annyeonghi jumuseyo)', '안녕히 가세요 (annyeonghi gaseyo)'], hint: 'A daytime greeting.', world: 'Morning Light' },
-  { language: 'Korean', prompt: 'What does "음식" (eumsik) mean?', answer: 'food', options: ['food', 'water', 'air', 'fire'], hint: 'What you eat.', world: 'Kitchen Garden' },
-  { language: 'Korean', prompt: 'Choose the Korean word for "red".', answer: '빨강 (ppalggang)', options: ['빨강 (ppalggang)', '파랑 (pararang)', '초록 (chorок)', '노랑 (norang)'], hint: 'The color of fire.', world: 'Red Square' },
-  { language: 'Korean', prompt: 'What does "책" (chaek) mean?', answer: 'book', options: ['book', 'table', 'chair', 'door'], hint: 'You read it.', world: 'Library Steps' },
-  { language: 'Korean', prompt: 'Translate "I am ready".', answer: '준비됐어요 (junbidwasseoyo)', options: ['준비됐어요 (junbidwasseoyo)', '배고파요 (baegopayo)', '피곤해요 (pigonhaeyo)', '추워요 (chuweoyo)'], hint: 'Prepared and set.', world: 'Ready Gate' },
-  { language: 'Korean', prompt: 'What does "학교" (hakgyo) mean?', answer: 'school', options: ['school', 'hospital', 'market', 'church'], hint: 'A place for learning.', world: 'School Yard' },
-  { language: 'Korean', prompt: 'Choose the Korean word for "dog".', answer: '개 (gae)', options: ['개 (gae)', '고양이 (goyangi)', '새 (sae)', '물고기 (mulgogi)'], hint: 'A common pet.', world: 'Pet Corner' },
-  { language: 'Korean', prompt: 'What does "크다" (keuda) mean?', answer: 'big', options: ['big', 'small', 'medium', 'tiny'], hint: 'Not small.', world: 'Big Mountain' },
-  { language: 'Korean', prompt: 'Translate "good night".', answer: '안녕히 주무세요 (annyeonghi jumuseyo)', options: ['안녕히 주무세요 (annyeonghi jumuseyo)', '좋은 아침 (joeun achim)', '좋은 저녁 (joeun jeonyeok)', '내일 봐요 (naeil bwayo)'], hint: 'Before sleep.', world: 'Night Rest' },
-  { language: 'Korean', prompt: 'What does "시간" (sigan) mean?', answer: 'time', options: ['time', 'space', 'place', 'thing'], hint: 'Hours and minutes.', world: 'Time Clock' },
-  { language: 'Korean', prompt: 'Choose the Korean word for "apple".', answer: '사과 (sagwa)', options: ['사과 (sagwa)', '바나나 (banana)', '오렌지 (orenji)', '레몬 (remon)'], hint: 'A red or green fruit.', world: 'Orchard Lane' },
-  { language: 'Korean', prompt: 'What does "행복" (haengbok) mean?', answer: 'happy', options: ['happy', 'sad', 'angry', 'tired'], hint: 'Full of joy.', world: 'Joy Castle' },
-  { language: 'Korean', prompt: 'Translate "I love it".', answer: '사랑해요 (saranghaeyo)', options: ['사랑해요 (saranghaeyo)', '싫어요 (silheoyo)', '좋아요 (joahyo)', '무서워요 (museowoyeo)'], hint: 'You adore something.', world: 'Love Temple' },
-  { language: 'Korean', prompt: 'Translate "excuse me".', answer: '죄송합니다 (joeseonghamnida)', options: ['죄송합니다 (joeseonghamnida)', '부탁합니다 (butakhamnida)', '괜찮아요 (gwaenchanayo)', '아니요 (aniyo)'], hint: 'A polite interruption.', world: 'Polite Plaza' },
+  { language: 'Korean', prompt: 'What does "ì•ˆë…•í•˜ì„¸ìš”" (annyeonghaseyo) mean?', answer: 'hello', options: ['hello', 'goodbye', 'thank you', 'yes'], hint: 'A polite greeting.', world: 'Korean Gate' },
+  { language: 'Korean', prompt: 'Choose the Korean word for "water".', answer: 'ë¬¼ (mul)', options: ['ë¬¼ (mul)', 'ë¹µ (ppang)', 'ì±… (chaek)', 'ì¹œêµ¬ (chingu)'], hint: 'You drink it.', world: 'Water Spring' },
+  { language: 'Korean', prompt: 'Translate "thank you" into Korean.', answer: 'ê°ì‚¬í•©ë‹ˆë‹¤ (gamsahamnida)', options: ['ê°ì‚¬í•©ë‹ˆë‹¤ (gamsahamnida)', 'ì£„ì†¡í•©ë‹ˆë‹¤ (joeseonghamnida)', 'ë¶€íƒí•©ë‹ˆë‹¤ (butakhamnida)', 'ì˜ˆ (ye)'], hint: 'A polite word after help.', world: 'Gratitude Hall' },
+  { language: 'Korean', prompt: 'What does "ì•„ë‹ˆìš”" (aniyo) mean?', answer: 'no', options: ['no', 'yes', 'maybe', 'never'], hint: 'The opposite of ì˜ˆ.', world: 'No Tower' },
+  { language: 'Korean', prompt: 'Choose the Korean word for "friend".', answer: 'ì¹œêµ¬ (chingu)', options: ['ì¹œêµ¬ (chingu)', 'ì  (jeok)', 'í˜•ì œ (hyungje)', 'ì´ì›ƒ (iut)'], hint: 'Someone you trust.', world: 'Friend Path' },
+  { language: 'Korean', prompt: 'What does "ì§‘" (jip) mean?', answer: 'house', options: ['house', 'school', 'market', 'street'], hint: 'A place where you live.', world: 'Home Valley' },
+  { language: 'Korean', prompt: 'Translate "good morning".', answer: 'ì¢‹ì€ ì•„ì¹¨ (joeun achim)', options: ['ì¢‹ì€ ì•„ì¹¨ (joeun achim)', 'ì¢‹ì€ ì €ë… (joeun jeonyeok)', 'ì•ˆë…•ížˆ ì£¼ë¬´ì„¸ìš” (annyeonghi jumuseyo)', 'ì•ˆë…•ížˆ ê°€ì„¸ìš” (annyeonghi gaseyo)'], hint: 'A daytime greeting.', world: 'Morning Light' },
+  { language: 'Korean', prompt: 'What does "ìŒì‹" (eumsik) mean?', answer: 'food', options: ['food', 'water', 'air', 'fire'], hint: 'What you eat.', world: 'Kitchen Garden' },
+  { language: 'Korean', prompt: 'Choose the Korean word for "red".', answer: 'ë¹¨ê°• (ppalggang)', options: ['ë¹¨ê°• (ppalggang)', 'íŒŒëž‘ (pararang)', 'ì´ˆë¡ (chorÐ¾Ðº)', 'ë…¸ëž‘ (norang)'], hint: 'The color of fire.', world: 'Red Square' },
+  { language: 'Korean', prompt: 'What does "ì±…" (chaek) mean?', answer: 'book', options: ['book', 'table', 'chair', 'door'], hint: 'You read it.', world: 'Library Steps' },
+  { language: 'Korean', prompt: 'Translate "I am ready".', answer: 'ì¤€ë¹„ëì–´ìš” (junbidwasseoyo)', options: ['ì¤€ë¹„ëì–´ìš” (junbidwasseoyo)', 'ë°°ê³ íŒŒìš” (baegopayo)', 'í”¼ê³¤í•´ìš” (pigonhaeyo)', 'ì¶”ì›Œìš” (chuweoyo)'], hint: 'Prepared and set.', world: 'Ready Gate' },
+  { language: 'Korean', prompt: 'What does "í•™êµ" (hakgyo) mean?', answer: 'school', options: ['school', 'hospital', 'market', 'church'], hint: 'A place for learning.', world: 'School Yard' },
+  { language: 'Korean', prompt: 'Choose the Korean word for "dog".', answer: 'ê°œ (gae)', options: ['ê°œ (gae)', 'ê³ ì–‘ì´ (goyangi)', 'ìƒˆ (sae)', 'ë¬¼ê³ ê¸° (mulgogi)'], hint: 'A common pet.', world: 'Pet Corner' },
+  { language: 'Korean', prompt: 'What does "í¬ë‹¤" (keuda) mean?', answer: 'big', options: ['big', 'small', 'medium', 'tiny'], hint: 'Not small.', world: 'Big Mountain' },
+  { language: 'Korean', prompt: 'Translate "good night".', answer: 'ì•ˆë…•ížˆ ì£¼ë¬´ì„¸ìš” (annyeonghi jumuseyo)', options: ['ì•ˆë…•ížˆ ì£¼ë¬´ì„¸ìš” (annyeonghi jumuseyo)', 'ì¢‹ì€ ì•„ì¹¨ (joeun achim)', 'ì¢‹ì€ ì €ë… (joeun jeonyeok)', 'ë‚´ì¼ ë´ìš” (naeil bwayo)'], hint: 'Before sleep.', world: 'Night Rest' },
+  { language: 'Korean', prompt: 'What does "ì‹œê°„" (sigan) mean?', answer: 'time', options: ['time', 'space', 'place', 'thing'], hint: 'Hours and minutes.', world: 'Time Clock' },
+  { language: 'Korean', prompt: 'Choose the Korean word for "apple".', answer: 'ì‚¬ê³¼ (sagwa)', options: ['ì‚¬ê³¼ (sagwa)', 'ë°”ë‚˜ë‚˜ (banana)', 'ì˜¤ë Œì§€ (orenji)', 'ë ˆëª¬ (remon)'], hint: 'A red or green fruit.', world: 'Orchard Lane' },
+  { language: 'Korean', prompt: 'What does "í–‰ë³µ" (haengbok) mean?', answer: 'happy', options: ['happy', 'sad', 'angry', 'tired'], hint: 'Full of joy.', world: 'Joy Castle' },
+  { language: 'Korean', prompt: 'Translate "I love it".', answer: 'ì‚¬ëž‘í•´ìš” (saranghaeyo)', options: ['ì‚¬ëž‘í•´ìš” (saranghaeyo)', 'ì‹«ì–´ìš” (silheoyo)', 'ì¢‹ì•„ìš” (joahyo)', 'ë¬´ì„œì›Œìš” (museowoyeo)'], hint: 'You adore something.', world: 'Love Temple' },
+  { language: 'Korean', prompt: 'Translate "excuse me".', answer: 'ì£„ì†¡í•©ë‹ˆë‹¤ (joeseonghamnida)', options: ['ì£„ì†¡í•©ë‹ˆë‹¤ (joeseonghamnida)', 'ë¶€íƒí•©ë‹ˆë‹¤ (butakhamnida)', 'ê´œì°®ì•„ìš” (gwaenchanayo)', 'ì•„ë‹ˆìš” (aniyo)'], hint: 'A polite interruption.', world: 'Polite Plaza' },
 
   // Arabic - NEW
-  { language: 'Arabic', prompt: 'What does "مرحبا" (marhaba) mean?', answer: 'hello', options: ['hello', 'goodbye', 'thank you', 'yes'], hint: 'A friendly greeting.', world: 'Arabic Souk' },
-  { language: 'Arabic', prompt: 'Choose the Arabic word for "water".', answer: 'ماء (maa)', options: ['ماء (maa)', 'خبز (khubz)', 'كتاب (kitaab)', 'صديق (sadeeq)'], hint: 'You drink it.', world: 'Water Oasis' },
-  { language: 'Arabic', prompt: 'Translate "thank you" into Arabic.', answer: 'شكرا (shukran)', options: ['شكرا (shukran)', 'معذرة (muadharah)', 'من فضلك (min fadhlak)', 'نعم (naam)'], hint: 'A polite word after help.', world: 'Gratitude Square' },
-  { language: 'Arabic', prompt: 'What does "لا" (la) mean?', answer: 'no', options: ['no', 'yes', 'maybe', 'never'], hint: 'The opposite of نعم.', world: 'No Gate' },
-  { language: 'Arabic', prompt: 'Choose the Arabic word for "friend".', answer: 'صديق (sadeeq)', options: ['صديق (sadeeq)', 'عدو (aduw)', 'أخ (akh)', 'جار (jar)'], hint: 'Someone you trust.', world: 'Friend Path' },
-  { language: 'Arabic', prompt: 'What does "بيت" (bayt) mean?', answer: 'house', options: ['house', 'school', 'market', 'street'], hint: 'A place where you live.', world: 'Home Valley' },
-  { language: 'Arabic', prompt: 'Translate "good morning".', answer: 'صباح الخير (sabah al-khair)', options: ['صباح الخير (sabah al-khair)', 'مساء الخير (masaa al-khair)', 'تصبح على خير (tasba7 ala khair)', 'وداعا (wadaana)'], hint: 'A daytime greeting.', world: 'Morning Light' },
-  { language: 'Arabic', prompt: 'What does "طعام" (taam) mean?', answer: 'food', options: ['food', 'water', 'air', 'fire'], hint: 'What you eat.', world: 'Kitchen Garden' },
-  { language: 'Arabic', prompt: 'Choose the Arabic word for "red".', answer: 'أحمر (ahmar)', options: ['أحمر (ahmar)', 'أزرق (azraq)', 'أخضر (akhdar)', 'أصفر (asfar)'], hint: 'The color of fire.', world: 'Red Square' },
-  { language: 'Arabic', prompt: 'What does "كتاب" (kitaab) mean?', answer: 'book', options: ['book', 'table', 'chair', 'door'], hint: 'You read it.', world: 'Library Steps' },
-  { language: 'Arabic', prompt: 'Translate "I am ready".', answer: 'أنا جاهز (ana jahiz)', options: ['أنا جاهز (ana jahiz)', 'أنا جوعان (ana jouaan)', 'أنا متعب (ana motaab)', 'أنا بارد (ana barid)'], hint: 'Prepared and set.', world: 'Ready Gate' },
-  { language: 'Arabic', prompt: 'What does "مدرسة" (madrasa) mean?', answer: 'school', options: ['school', 'hospital', 'market', 'church'], hint: 'A place for learning.', world: 'School Yard' },
-  { language: 'Arabic', prompt: 'Choose the Arabic word for "dog".', answer: 'كلب (kalb)', options: ['كلب (kalb)', 'قطة (qitta)', 'طير (tair)', 'سمك (samak)'], hint: 'A common pet.', world: 'Pet Corner' },
-  { language: 'Arabic', prompt: 'What does "كبير" (kabir) mean?', answer: 'big', options: ['big', 'small', 'medium', 'tiny'], hint: 'Not small.', world: 'Big Mountain' },
-  { language: 'Arabic', prompt: 'Translate "good night".', answer: 'تصبح على خير (tasba7 ala khair)', options: ['تصبح على خير (tasba7 ala khair)', 'صباح الخير (sabah al-khair)', 'مساء الخير (masaa al-khair)', 'إلى غد (ila ghad)'], hint: 'Before sleep.', world: 'Night Rest' },
-  { language: 'Arabic', prompt: 'What does "وقت" (waqt) mean?', answer: 'time', options: ['time', 'space', 'place', 'thing'], hint: 'Hours and minutes.', world: 'Time Clock' },
-  { language: 'Arabic', prompt: 'Choose the Arabic word for "apple".', answer: 'تفاحة (tuffaha)', options: ['تفاحة (tuffaha)', 'موز (mooz)', 'برتقالة (burtuqala)', 'ليمون (limon)'], hint: 'A red or green fruit.', world: 'Orchard Lane' },
-  { language: 'Arabic', prompt: 'What does "سعيد" (saeed) mean?', answer: 'happy', options: ['happy', 'sad', 'angry', 'tired'], hint: 'Full of joy.', world: 'Joy Castle' },
-  { language: 'Arabic', prompt: 'Translate "I love it".', answer: 'أنا أحبها (ana ahibha)', options: ['أنا أحبها (ana ahibha)', 'أنا أكرهها (ana akrahha)', 'أنا أحب (ana ahib)', 'أنا خائف (ana khayif)'], hint: 'You adore something.', world: 'Love Temple' },
-  { language: 'Arabic', prompt: 'Translate "excuse me".', answer: 'معذرة (muadharah)', options: ['معذرة (muadharah)', 'من فضلك (min fadhlak)', 'لا يهمك (la yahumak)', 'حسنا (hasna)'], hint: 'A polite interruption.', world: 'Polite Plaza' },
+  { language: 'Arabic', prompt: 'What does "Ù…Ø±Ø­Ø¨Ø§" (marhaba) mean?', answer: 'hello', options: ['hello', 'goodbye', 'thank you', 'yes'], hint: 'A friendly greeting.', world: 'Arabic Souk' },
+  { language: 'Arabic', prompt: 'Choose the Arabic word for "water".', answer: 'Ù…Ø§Ø¡ (maa)', options: ['Ù…Ø§Ø¡ (maa)', 'Ø®Ø¨Ø² (khubz)', 'ÙƒØªØ§Ø¨ (kitaab)', 'ØµØ¯ÙŠÙ‚ (sadeeq)'], hint: 'You drink it.', world: 'Water Oasis' },
+  { language: 'Arabic', prompt: 'Translate "thank you" into Arabic.', answer: 'Ø´ÙƒØ±Ø§ (shukran)', options: ['Ø´ÙƒØ±Ø§ (shukran)', 'Ù…Ø¹Ø°Ø±Ø© (muadharah)', 'Ù…Ù† ÙØ¶Ù„Ùƒ (min fadhlak)', 'Ù†Ø¹Ù… (naam)'], hint: 'A polite word after help.', world: 'Gratitude Square' },
+  { language: 'Arabic', prompt: 'What does "Ù„Ø§" (la) mean?', answer: 'no', options: ['no', 'yes', 'maybe', 'never'], hint: 'The opposite of Ù†Ø¹Ù….', world: 'No Gate' },
+  { language: 'Arabic', prompt: 'Choose the Arabic word for "friend".', answer: 'ØµØ¯ÙŠÙ‚ (sadeeq)', options: ['ØµØ¯ÙŠÙ‚ (sadeeq)', 'Ø¹Ø¯Ùˆ (aduw)', 'Ø£Ø® (akh)', 'Ø¬Ø§Ø± (jar)'], hint: 'Someone you trust.', world: 'Friend Path' },
+  { language: 'Arabic', prompt: 'What does "Ø¨ÙŠØª" (bayt) mean?', answer: 'house', options: ['house', 'school', 'market', 'street'], hint: 'A place where you live.', world: 'Home Valley' },
+  { language: 'Arabic', prompt: 'Translate "good morning".', answer: 'ØµØ¨Ø§Ø­ Ø§Ù„Ø®ÙŠØ± (sabah al-khair)', options: ['ØµØ¨Ø§Ø­ Ø§Ù„Ø®ÙŠØ± (sabah al-khair)', 'Ù…Ø³Ø§Ø¡ Ø§Ù„Ø®ÙŠØ± (masaa al-khair)', 'ØªØµØ¨Ø­ Ø¹Ù„Ù‰ Ø®ÙŠØ± (tasba7 ala khair)', 'ÙˆØ¯Ø§Ø¹Ø§ (wadaana)'], hint: 'A daytime greeting.', world: 'Morning Light' },
+  { language: 'Arabic', prompt: 'What does "Ø·Ø¹Ø§Ù…" (taam) mean?', answer: 'food', options: ['food', 'water', 'air', 'fire'], hint: 'What you eat.', world: 'Kitchen Garden' },
+  { language: 'Arabic', prompt: 'Choose the Arabic word for "red".', answer: 'Ø£Ø­Ù…Ø± (ahmar)', options: ['Ø£Ø­Ù…Ø± (ahmar)', 'Ø£Ø²Ø±Ù‚ (azraq)', 'Ø£Ø®Ø¶Ø± (akhdar)', 'Ø£ØµÙØ± (asfar)'], hint: 'The color of fire.', world: 'Red Square' },
+  { language: 'Arabic', prompt: 'What does "ÙƒØªØ§Ø¨" (kitaab) mean?', answer: 'book', options: ['book', 'table', 'chair', 'door'], hint: 'You read it.', world: 'Library Steps' },
+  { language: 'Arabic', prompt: 'Translate "I am ready".', answer: 'Ø£Ù†Ø§ Ø¬Ø§Ù‡Ø² (ana jahiz)', options: ['Ø£Ù†Ø§ Ø¬Ø§Ù‡Ø² (ana jahiz)', 'Ø£Ù†Ø§ Ø¬ÙˆØ¹Ø§Ù† (ana jouaan)', 'Ø£Ù†Ø§ Ù…ØªØ¹Ø¨ (ana motaab)', 'Ø£Ù†Ø§ Ø¨Ø§Ø±Ø¯ (ana barid)'], hint: 'Prepared and set.', world: 'Ready Gate' },
+  { language: 'Arabic', prompt: 'What does "Ù…Ø¯Ø±Ø³Ø©" (madrasa) mean?', answer: 'school', options: ['school', 'hospital', 'market', 'church'], hint: 'A place for learning.', world: 'School Yard' },
+  { language: 'Arabic', prompt: 'Choose the Arabic word for "dog".', answer: 'ÙƒÙ„Ø¨ (kalb)', options: ['ÙƒÙ„Ø¨ (kalb)', 'Ù‚Ø·Ø© (qitta)', 'Ø·ÙŠØ± (tair)', 'Ø³Ù…Ùƒ (samak)'], hint: 'A common pet.', world: 'Pet Corner' },
+  { language: 'Arabic', prompt: 'What does "ÙƒØ¨ÙŠØ±" (kabir) mean?', answer: 'big', options: ['big', 'small', 'medium', 'tiny'], hint: 'Not small.', world: 'Big Mountain' },
+  { language: 'Arabic', prompt: 'Translate "good night".', answer: 'ØªØµØ¨Ø­ Ø¹Ù„Ù‰ Ø®ÙŠØ± (tasba7 ala khair)', options: ['ØªØµØ¨Ø­ Ø¹Ù„Ù‰ Ø®ÙŠØ± (tasba7 ala khair)', 'ØµØ¨Ø§Ø­ Ø§Ù„Ø®ÙŠØ± (sabah al-khair)', 'Ù…Ø³Ø§Ø¡ Ø§Ù„Ø®ÙŠØ± (masaa al-khair)', 'Ø¥Ù„Ù‰ ØºØ¯ (ila ghad)'], hint: 'Before sleep.', world: 'Night Rest' },
+  { language: 'Arabic', prompt: 'What does "ÙˆÙ‚Øª" (waqt) mean?', answer: 'time', options: ['time', 'space', 'place', 'thing'], hint: 'Hours and minutes.', world: 'Time Clock' },
+  { language: 'Arabic', prompt: 'Choose the Arabic word for "apple".', answer: 'ØªÙØ§Ø­Ø© (tuffaha)', options: ['ØªÙØ§Ø­Ø© (tuffaha)', 'Ù…ÙˆØ² (mooz)', 'Ø¨Ø±ØªÙ‚Ø§Ù„Ø© (burtuqala)', 'Ù„ÙŠÙ…ÙˆÙ† (limon)'], hint: 'A red or green fruit.', world: 'Orchard Lane' },
+  { language: 'Arabic', prompt: 'What does "Ø³Ø¹ÙŠØ¯" (saeed) mean?', answer: 'happy', options: ['happy', 'sad', 'angry', 'tired'], hint: 'Full of joy.', world: 'Joy Castle' },
+  { language: 'Arabic', prompt: 'Translate "I love it".', answer: 'Ø£Ù†Ø§ Ø£Ø­Ø¨Ù‡Ø§ (ana ahibha)', options: ['Ø£Ù†Ø§ Ø£Ø­Ø¨Ù‡Ø§ (ana ahibha)', 'Ø£Ù†Ø§ Ø£ÙƒØ±Ù‡Ù‡Ø§ (ana akrahha)', 'Ø£Ù†Ø§ Ø£Ø­Ø¨ (ana ahib)', 'Ø£Ù†Ø§ Ø®Ø§Ø¦Ù (ana khayif)'], hint: 'You adore something.', world: 'Love Temple' },
+  { language: 'Arabic', prompt: 'Translate "excuse me".', answer: 'Ù…Ø¹Ø°Ø±Ø© (muadharah)', options: ['Ù…Ø¹Ø°Ø±Ø© (muadharah)', 'Ù…Ù† ÙØ¶Ù„Ùƒ (min fadhlak)', 'Ù„Ø§ ÙŠÙ‡Ù…Ùƒ (la yahumak)', 'Ø­Ø³Ù†Ø§ (hasna)'], hint: 'A polite interruption.', world: 'Polite Plaza' },
 
   // Extra practice lessons
   { language: 'Spanish', prompt: 'What does "sol" mean?', answer: 'sun', options: ['sun', 'moon', 'river', 'tree'], hint: 'It shines in the sky.', world: 'Sun Plaza' },
-  { language: 'Spanish', prompt: 'Choose the Spanish word for "music".', answer: 'música', options: ['música', 'comida', 'cielo', 'puerta'], hint: 'You can listen to it.', world: 'Sound Garden' },
+  { language: 'Spanish', prompt: 'Choose the Spanish word for "music".', answer: 'mÃºsica', options: ['mÃºsica', 'comida', 'cielo', 'puerta'], hint: 'You can listen to it.', world: 'Sound Garden' },
   { language: 'French', prompt: 'What does "maison" mean?', answer: 'house', options: ['house', 'street', 'garden', 'river'], hint: 'A place where someone lives.', world: 'Home Lane' },
   { language: 'French', prompt: 'Choose the French word for "sun".', answer: 'soleil', options: ['soleil', 'lune', 'eau', 'pain'], hint: 'It gives light in the day.', world: 'Sunny Square' },
   { language: 'German', prompt: 'What does "brot" mean?', answer: 'bread', options: ['bread', 'water', 'milk', 'stone'], hint: 'A common food.', world: 'Bakery Road' },
@@ -1054,18 +1051,18 @@ const extraLanguageQuests: Quest[] = [
   { language: 'Portuguese', prompt: 'Translate "goodbye" into Portuguese.', answer: 'tchau', options: ['tchau', 'obrigado', 'por favor', 'sim'], hint: 'A friendly farewell.', world: 'Farewell Beach' },
   { language: 'Italian', prompt: 'What does "cibo" mean?', answer: 'food', options: ['food', 'water', 'book', 'air'], hint: 'What you eat.', world: 'Kitchen Street' },
   { language: 'Italian', prompt: 'Choose the Italian word for "friend".', answer: 'amico', options: ['amico', 'casa', 'mare', 'libro'], hint: 'Someone you trust and like.', world: 'Friend Bridge' },
-  { language: 'Russian', prompt: 'What does "друг" mean?', answer: 'friend', options: ['friend', 'enemy', 'teacher', 'river'], hint: 'Someone you care about.', world: 'Friend Square' },
-  { language: 'Russian', prompt: 'Choose the Russian word for "water".', answer: 'вода', options: ['вода', 'молоко', 'хлеб', 'солнце'], hint: 'You drink it.', world: 'River Bank' },
-  { language: 'Japanese', prompt: 'What does "おはよう" mean?', answer: 'good morning', options: ['good morning', 'good night', 'thank you', 'hello'], hint: 'A greeting in the morning.', world: 'Morning Gate' },
-  { language: 'Japanese', prompt: 'Choose the Japanese word for "friend".', answer: '友達 (tomodachi)', options: ['友達 (tomodachi)', '家 (ie)', '水 (mizu)', '本 (hon)'], hint: 'Someone you trust and like.', world: 'Friend Path' },
-  { language: 'Chinese', prompt: 'What does "太阳" (tàiyáng) mean?', answer: 'sun', options: ['sun', 'moon', 'rain', 'wind'], hint: 'It shines in the sky.', world: 'Sun Court' },
-  { language: 'Chinese', prompt: 'Choose the Chinese word for "music".', answer: '音乐 (yīnyuè)', options: ['音乐 (yīnyuè)', '水果 (shuǐguǒ)', '老师 (lǎoshī)', '街道 (jiēdào)'], hint: 'You can listen to it.', world: 'Song Bridge' },
-  { language: 'Korean', prompt: 'What does "음악" (eumak) mean?', answer: 'music', options: ['music', 'food', 'book', 'sky'], hint: 'Something you can listen to.', world: 'Music Hall' },
-  { language: 'Korean', prompt: 'Choose the Korean word for "sun".', answer: '태양 (taeyang)', options: ['태양 (taeyang)', '달 (dal)', '바다 (bada)', '비 (bi)'], hint: 'It shines during the day.', world: 'Sunny Peak' },
-  { language: 'Arabic', prompt: 'What does "شمس" (shams) mean?', answer: 'sun', options: ['sun', 'moon', 'cloud', 'tree'], hint: 'It shines in the sky.', world: 'Sun Oasis' },
-  { language: 'Arabic', prompt: 'Choose the Arabic word for "music".', answer: 'موسيقى (musiiqa)', options: ['موسيقى (musiiqa)', 'طعام (taam)', 'بيت (bayt)', 'نهر (nahr)'], hint: 'Something you can listen to.', world: 'Music Court' },
+  { language: 'Russian', prompt: 'What does "Ð´Ñ€ÑƒÐ³" mean?', answer: 'friend', options: ['friend', 'enemy', 'teacher', 'river'], hint: 'Someone you care about.', world: 'Friend Square' },
+  { language: 'Russian', prompt: 'Choose the Russian word for "water".', answer: 'Ð²Ð¾Ð´Ð°', options: ['Ð²Ð¾Ð´Ð°', 'Ð¼Ð¾Ð»Ð¾ÐºÐ¾', 'Ñ…Ð»ÐµÐ±', 'ÑÐ¾Ð»Ð½Ñ†Ðµ'], hint: 'You drink it.', world: 'River Bank' },
+  { language: 'Japanese', prompt: 'What does "ãŠã¯ã‚ˆã†" mean?', answer: 'good morning', options: ['good morning', 'good night', 'thank you', 'hello'], hint: 'A greeting in the morning.', world: 'Morning Gate' },
+  { language: 'Japanese', prompt: 'Choose the Japanese word for "friend".', answer: 'å‹é” (tomodachi)', options: ['å‹é” (tomodachi)', 'å®¶ (ie)', 'æ°´ (mizu)', 'æœ¬ (hon)'], hint: 'Someone you trust and like.', world: 'Friend Path' },
+  { language: 'Chinese', prompt: 'What does "å¤ªé˜³" (tÃ iyÃ¡ng) mean?', answer: 'sun', options: ['sun', 'moon', 'rain', 'wind'], hint: 'It shines in the sky.', world: 'Sun Court' },
+  { language: 'Chinese', prompt: 'Choose the Chinese word for "music".', answer: 'éŸ³ä¹ (yÄ«nyuÃ¨)', options: ['éŸ³ä¹ (yÄ«nyuÃ¨)', 'æ°´æžœ (shuÇguÇ’)', 'è€å¸ˆ (lÇŽoshÄ«)', 'è¡—é“ (jiÄ“dÃ o)'], hint: 'You can listen to it.', world: 'Song Bridge' },
+  { language: 'Korean', prompt: 'What does "ìŒì•…" (eumak) mean?', answer: 'music', options: ['music', 'food', 'book', 'sky'], hint: 'Something you can listen to.', world: 'Music Hall' },
+  { language: 'Korean', prompt: 'Choose the Korean word for "sun".', answer: 'íƒœì–‘ (taeyang)', options: ['íƒœì–‘ (taeyang)', 'ë‹¬ (dal)', 'ë°”ë‹¤ (bada)', 'ë¹„ (bi)'], hint: 'It shines during the day.', world: 'Sunny Peak' },
+  { language: 'Arabic', prompt: 'What does "Ø´Ù…Ø³" (shams) mean?', answer: 'sun', options: ['sun', 'moon', 'cloud', 'tree'], hint: 'It shines in the sky.', world: 'Sun Oasis' },
+  { language: 'Arabic', prompt: 'Choose the Arabic word for "music".', answer: 'Ù…ÙˆØ³ÙŠÙ‚Ù‰ (musiiqa)', options: ['Ù…ÙˆØ³ÙŠÙ‚Ù‰ (musiiqa)', 'Ø·Ø¹Ø§Ù… (taam)', 'Ø¨ÙŠØª (bayt)', 'Ù†Ù‡Ø± (nahr)'], hint: 'Something you can listen to.', world: 'Music Court' },
 
-  { language: 'Spanish', prompt: 'Choose the Spanish word for "river".', answer: 'río', options: ['río', 'cielo', 'música', 'pan'], hint: 'A stream of water.', world: 'River Walk' },
+  { language: 'Spanish', prompt: 'Choose the Spanish word for "river".', answer: 'rÃ­o', options: ['rÃ­o', 'cielo', 'mÃºsica', 'pan'], hint: 'A stream of water.', world: 'River Walk' },
   { language: 'Spanish', prompt: 'What does "verde" mean?', answer: 'green', options: ['green', 'red', 'yellow', 'black'], hint: 'The color of grass.', world: 'Green Meadow' },
   { language: 'French', prompt: 'What does "lune" mean?', answer: 'moon', options: ['moon', 'sun', 'star', 'cloud'], hint: 'It shines at night.', world: 'Moon Square' },
   { language: 'French', prompt: 'Choose the French word for "tree".', answer: 'arbre', options: ['arbre', 'pont', 'rue', 'mer'], hint: 'It grows from the ground.', world: 'Forest Path' },
@@ -1074,19 +1071,19 @@ const extraLanguageQuests: Quest[] = [
   { language: 'English', prompt: 'Choose the synonym of "happy".', answer: 'joyful', options: ['joyful', 'angry', 'rough', 'kind'], hint: 'It means full of delight.', world: 'Joy Valley' },
   { language: 'English', prompt: 'Complete: The cat is ___ the box.', answer: 'under', options: ['under', 'over', 'inside', 'between'], hint: 'It is below something.', world: 'Cat Corner' },
   { language: 'Portuguese', prompt: 'What does "sol" mean?', answer: 'sun', options: ['sun', 'moon', 'rain', 'wind'], hint: 'It shines during the day.', world: 'Sun Street' },
-  { language: 'Portuguese', prompt: 'Choose the Portuguese word for "tree".', answer: 'árvore', options: ['árvore', 'rio', 'paz', 'caminho'], hint: 'It grows outside.', world: 'Forest Road' },
+  { language: 'Portuguese', prompt: 'Choose the Portuguese word for "tree".', answer: 'Ã¡rvore', options: ['Ã¡rvore', 'rio', 'paz', 'caminho'], hint: 'It grows outside.', world: 'Forest Road' },
   { language: 'Italian', prompt: 'What does "mare" mean?', answer: 'sea', options: ['sea', 'mountain', 'city', 'field'], hint: 'A large body of water.', world: 'Coastal Path' },
   { language: 'Italian', prompt: 'Choose the Italian word for "sun".', answer: 'sole', options: ['sole', 'luna', 'vento', 'neve'], hint: 'It shines in daytime.', world: 'Sunny Square' },
-  { language: 'Russian', prompt: 'What does "солнце" mean?', answer: 'sun', options: ['sun', 'moon', 'star', 'cloud'], hint: 'It shines in the sky.', world: 'Sun Hill' },
-  { language: 'Russian', prompt: 'Choose the Russian word for "tree".', answer: 'дерево', options: ['дерево', 'река', 'дом', 'мост'], hint: 'It has branches and leaves.', world: 'Forest Gate' },
-  { language: 'Japanese', prompt: 'What does "月" mean?', answer: 'moon', options: ['moon', 'sun', 'river', 'mountain'], hint: 'It glows at night.', world: 'Night Sky' },
-  { language: 'Japanese', prompt: 'Choose the Japanese word for "tree".', answer: '木 (ki)', options: ['木 (ki)', '川 (kawa)', '川 (kawa)', '石 (ishi)'], hint: 'A tall plant with branches.', world: 'Forest Path' },
-  { language: 'Chinese', prompt: 'What does "月亮" (yuèliàng) mean?', answer: 'moon', options: ['moon', 'sun', 'star', 'rain'], hint: 'It shines at night.', world: 'Moon Court' },
-  { language: 'Chinese', prompt: 'Choose the Chinese word for "river".', answer: '河 (hé)', options: ['河 (hé)', '山 (shān)', '云 (yún)', '花 (huā)'], hint: 'A flowing body of water.', world: 'River Gate' },
-  { language: 'Korean', prompt: 'What does "달" (dal) mean?', answer: 'moon', options: ['moon', 'sun', 'star', 'cloud'], hint: 'It appears in the night sky.', world: 'Moon Peak' },
-  { language: 'Korean', prompt: 'Choose the Korean word for "tree".', answer: '나무 (namu)', options: ['나무 (namu)', '바다 (bada)', '도시 (dosi)', '길 (gil)'], hint: 'A tall plant with branches.', world: 'Tree Grove' },
-  { language: 'Arabic', prompt: 'What does "قمر" (qamar) mean?', answer: 'moon', options: ['moon', 'sun', 'star', 'river'], hint: 'It shines at night.', world: 'Moon Oasis' },
-  { language: 'Arabic', prompt: 'Choose the Arabic word for "tree".', answer: 'شجرة (shajara)', options: ['شجرة (shajara)', 'نهر (nahr)', 'بيت (bayt)', 'مطر (matar)'], hint: 'It grows from the ground.', world: 'Tree Court' },
+  { language: 'Russian', prompt: 'What does "ÑÐ¾Ð»Ð½Ñ†Ðµ" mean?', answer: 'sun', options: ['sun', 'moon', 'star', 'cloud'], hint: 'It shines in the sky.', world: 'Sun Hill' },
+  { language: 'Russian', prompt: 'Choose the Russian word for "tree".', answer: 'Ð´ÐµÑ€ÐµÐ²Ð¾', options: ['Ð´ÐµÑ€ÐµÐ²Ð¾', 'Ñ€ÐµÐºÐ°', 'Ð´Ð¾Ð¼', 'Ð¼Ð¾ÑÑ‚'], hint: 'It has branches and leaves.', world: 'Forest Gate' },
+  { language: 'Japanese', prompt: 'What does "æœˆ" mean?', answer: 'moon', options: ['moon', 'sun', 'river', 'mountain'], hint: 'It glows at night.', world: 'Night Sky' },
+  { language: 'Japanese', prompt: 'Choose the Japanese word for "tree".', answer: 'æœ¨ (ki)', options: ['æœ¨ (ki)', 'å· (kawa)', 'å· (kawa)', 'çŸ³ (ishi)'], hint: 'A tall plant with branches.', world: 'Forest Path' },
+  { language: 'Chinese', prompt: 'What does "æœˆäº®" (yuÃ¨liÃ ng) mean?', answer: 'moon', options: ['moon', 'sun', 'star', 'rain'], hint: 'It shines at night.', world: 'Moon Court' },
+  { language: 'Chinese', prompt: 'Choose the Chinese word for "river".', answer: 'æ²³ (hÃ©)', options: ['æ²³ (hÃ©)', 'å±± (shÄn)', 'äº‘ (yÃºn)', 'èŠ± (huÄ)'], hint: 'A flowing body of water.', world: 'River Gate' },
+  { language: 'Korean', prompt: 'What does "ë‹¬" (dal) mean?', answer: 'moon', options: ['moon', 'sun', 'star', 'cloud'], hint: 'It appears in the night sky.', world: 'Moon Peak' },
+  { language: 'Korean', prompt: 'Choose the Korean word for "tree".', answer: 'ë‚˜ë¬´ (namu)', options: ['ë‚˜ë¬´ (namu)', 'ë°”ë‹¤ (bada)', 'ë„ì‹œ (dosi)', 'ê¸¸ (gil)'], hint: 'A tall plant with branches.', world: 'Tree Grove' },
+  { language: 'Arabic', prompt: 'What does "Ù‚Ù…Ø±" (qamar) mean?', answer: 'moon', options: ['moon', 'sun', 'star', 'river'], hint: 'It shines at night.', world: 'Moon Oasis' },
+  { language: 'Arabic', prompt: 'Choose the Arabic word for "tree".', answer: 'Ø´Ø¬Ø±Ø© (shajara)', options: ['Ø´Ø¬Ø±Ø© (shajara)', 'Ù†Ù‡Ø± (nahr)', 'Ø¨ÙŠØª (bayt)', 'Ù…Ø·Ø± (matar)'], hint: 'It grows from the ground.', world: 'Tree Court' },
 ];
 
 const topicQuests: Quest[] = [
@@ -1698,10 +1695,6 @@ export default function App() {
   const [authMode, setAuthMode] = useState<'login' | 'register' | null>(null);
   const [loginRequestId, setLoginRequestId] = useState('');
   const [loginVerificationCode, setLoginVerificationCode] = useState('');
-  const [googleVerificationRequestId, setGoogleVerificationRequestId] = useState(() => localStorage.getItem(googleLoginRequestKey) || '');
-  const [googleVerificationEmail, setGoogleVerificationEmail] = useState(() => localStorage.getItem(googleLoginEmailKey) || '');
-  const [googleVerificationCode, setGoogleVerificationCode] = useState('');
-  const [googleEmailCodeSent, setGoogleEmailCodeSent] = useState(false);
   const [showQrLoginHelp, setShowQrLoginHelp] = useState(false);
   const [saveMessage, setSaveMessage] = useState('');
   const [profileImageUrl, setProfileImageUrl] = useState(() => {
@@ -1863,13 +1856,11 @@ export default function App() {
     if (url.searchParams.get('device-login') !== 'google') return;
     url.searchParams.delete('device-login');
     window.history.replaceState({}, '', url);
-    localStorage.setItem(googleLoginIntentKey, 'true');
     void supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin } });
   }, []);
 
   useEffect(() => {
     let latestSession = 0;
-    let googleVerificationStarted = false;
     async function applyOAuthSession(session: Session | null) {
       const sessionRequest = ++latestSession;
       if (!session) {
@@ -1880,30 +1871,6 @@ export default function App() {
       }
 
       const userId = session.user.id;
-      const googleIntent = localStorage.getItem(googleLoginIntentKey);
-      if (googleIntent === 'true' || googleIntent === 'starting') {
-        if (googleVerificationStarted) return;
-        googleVerificationStarted = true;
-        localStorage.setItem(googleLoginIntentKey, 'starting');
-        const { data, error } = await supabase.functions.invoke('account-login', { body: { action: 'start-google' } });
-        if (error || !data?.requestId) {
-          localStorage.removeItem(googleLoginIntentKey);
-          setAuthMessage(data?.error || error?.message || 'Could not start Google verification.');
-          await supabase.auth.signOut();
-          setView('login');
-          return;
-        }
-        localStorage.removeItem(googleLoginIntentKey);
-        localStorage.setItem(googleLoginRequestKey, data.requestId);
-        if (data.email) localStorage.setItem(googleLoginEmailKey, data.email);
-        setGoogleVerificationRequestId(data.requestId);
-        setGoogleVerificationEmail(data.email || '');
-        setGoogleVerificationCode('');
-        setView('login');
-        await supabase.auth.signOut();
-        setAuthMessage('A verification code is waiting on your signed-in device.');
-        return;
-      }
       setCloudReadyUserId('');
       const metadata = session.user.user_metadata;
       const displayName = getProfileText(metadata.full_name) || getProfileText(metadata.name) || session.user.email || 'OAuth player';
@@ -1949,7 +1916,7 @@ export default function App() {
     const key = 'language-quest-device-id';
     let deviceId = localStorage.getItem(key);
     if (!deviceId) { deviceId = crypto.randomUUID(); localStorage.setItem(key, deviceId); }
-    const name = (/iPad|Tablet/i.test(navigator.userAgent) ? 'Tablet' : /Mobi|Android/i.test(navigator.userAgent) ? 'Phone' : 'Computer') + ' · ' + (navigator.platform || 'Web browser');
+    const name = (/iPad|Tablet/i.test(navigator.userAgent) ? 'Tablet' : /Mobi|Android/i.test(navigator.userAgent) ? 'Phone' : 'Computer') + ' Â· ' + (navigator.platform || 'Web browser');
     const heartbeat = () => { void supabase.from('account_devices').upsert({ user_id: oauthUserId, device_id: deviceId, device_name: name, last_seen: new Date().toISOString() }, { onConflict: 'user_id,device_id' }); };
     heartbeat();
     const timer = window.setInterval(heartbeat, 30000);
@@ -2109,7 +2076,7 @@ export default function App() {
   }, [heartRefillAt, hearts]);
 
   useEffect(() => {
-    // (removed) automatic restart when hearts reach zero — keep player in current run
+    // (removed) automatic restart when hearts reach zero â€” keep player in current run
   }, [/* hearts, isComplete, view (no-op) */]);
 
   function getCurrentProgress(): PlayerProgress {
@@ -2227,7 +2194,7 @@ export default function App() {
     if (lastDailyLessonDate === today) {
       persistProgress(getCurrentProgress());
       setStreakAnimation(`${streak} ${streak === 1 ? 'day' : 'days'} streak`);
-      setRewardAnimation(`${activityLabel} · streak saved for today`);
+      setRewardAnimation(`${activityLabel} Â· streak saved for today`);
       return;
     }
 
@@ -2481,7 +2448,6 @@ export default function App() {
 
   async function signInWithGoogle() {
     setAuthMessage('');
-    localStorage.setItem(googleLoginIntentKey, 'true');
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
@@ -2490,7 +2456,6 @@ export default function App() {
     });
 
     if (error) {
-      localStorage.removeItem(googleLoginIntentKey);
       setAuthMessage(error.message);
     }
   }
@@ -2506,7 +2471,7 @@ export default function App() {
     event.preventDefault();
     const name = authName.trim();
     const accounts = readAccounts();
-    setAuthMessage('Checking your account…');
+    setAuthMessage('Checking your accountâ€¦');
     const localAccount = accounts[name];
     if (localAccount?.password === authPassword) {
       await supabase.functions.invoke('account-login', { body: { action: 'register', name, password: authPassword } });
@@ -2564,7 +2529,7 @@ export default function App() {
       avatarUrl: '',
     };
     writeAccounts(accounts);
-    setAuthMessage('Creating your account…');
+    setAuthMessage('Creating your accountâ€¦');
     const { data, error } = await supabase.functions.invoke('account-login', { body: { action: 'register', name, password: authPassword } });
     if (error || !data?.email) { setAuthMessage(data?.error || 'Could not create the account.'); return; }
     const result = await supabase.auth.signInWithPassword({ email: data.email, password: authPassword });
@@ -2585,53 +2550,6 @@ export default function App() {
       localStorage.setItem(getOAuthSettingsKey(signInData.user.id), JSON.stringify(localAccount.settings));
       void saveCloudPlayerState(signInData.user.id, { progress: localAccount.progress, settings: localAccount.settings, profile_image_url: localAccount.avatarUrl ?? '' });
     }
-  }
-
-  async function verifyGoogleLogin(event: FormEvent) {
-    event.preventDefault();
-    if (googleEmailCodeSent && googleVerificationEmail) {
-      const { data, error } = await supabase.auth.verifyOtp({ email: googleVerificationEmail, token: googleVerificationCode, type: 'email' });
-      if (error || !data.user) { setAuthMessage(error?.message || 'That email code did not work.'); return; }
-      await supabase.functions.invoke('account-login', { body: { action: 'cancel-google', requestId: googleVerificationRequestId } });
-      localStorage.removeItem(googleLoginRequestKey);
-      localStorage.removeItem(googleLoginEmailKey);
-      setGoogleVerificationRequestId('');
-      return;
-    }
-    const { data, error } = await supabase.functions.invoke('account-login', { body: { action: 'verify-google', requestId: googleVerificationRequestId, code: googleVerificationCode } });
-    if (error || !data?.token_hash) { setAuthMessage(data?.error || error?.message || 'That Google verification code did not work.'); return; }
-    const { error: verifyError } = await supabase.auth.verifyOtp({ token_hash: data.token_hash, type: 'magiclink' });
-    if (verifyError) { setAuthMessage(verifyError.message); return; }
-    localStorage.removeItem(googleLoginRequestKey);
-    localStorage.removeItem(googleLoginEmailKey);
-    setGoogleVerificationRequestId('');
-  }
-
-  async function sendGoogleEmailCode() {
-    const { data, error } = await supabase.functions.invoke('account-login', { body: { action: 'send-google-email-code', requestId: googleVerificationRequestId } });
-    if (error) { setAuthMessage(data?.error || error.message); return; }
-    setGoogleEmailCodeSent(true);
-    if (data?.email) {
-      localStorage.setItem(googleLoginEmailKey, data.email);
-      setGoogleVerificationEmail(data.email);
-    }
-    setAuthMessage(data?.email ? `A one-time code was sent to ${data.email}. Check that inbox and its spam folder.` : 'A one-time code was sent. Check the Google account inbox and spam folder.');
-  }
-
-  async function cancelGoogleLogin() {
-    if (googleVerificationRequestId) await supabase.functions.invoke('account-login', { body: { action: 'cancel-google', requestId: googleVerificationRequestId } });
-    localStorage.removeItem(googleLoginIntentKey);
-    localStorage.removeItem(googleLoginRequestKey);
-    localStorage.removeItem(googleLoginEmailKey);
-    setGoogleVerificationRequestId('');
-    setGoogleVerificationEmail('');
-    setGoogleEmailCodeSent(false);
-    setGoogleVerificationCode('');
-    await supabase.auth.signOut();
-    setOauthUserId('');
-    setPlayerName('');
-    setView('login');
-    setAuthMessage('Google sign-in cancelled. You are signed out.');
   }
 
   function logout() {
@@ -3111,29 +3029,16 @@ export default function App() {
             <button className="secondary" type="button" onClick={() => setShowQrScanner(true)}>
               <ButtonLabel icon={QrCode}>Scan QR to log in</ButtonLabel>
             </button>
-            {googleVerificationRequestId && <form className="auth-form" onSubmit={(event) => void verifyGoogleLogin(event)}>
-              <p>A Google sign-in needs approval from a device already signed in.</p>
-              <button type="button" className="secondary" onClick={() => void sendGoogleEmailCode()}>Send code to Gmail instead</button>
-              <label>Google verification code
-                <input value={googleVerificationCode} onChange={(event) => setGoogleVerificationCode(event.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required />
-              </label>
-              <button type="submit" disabled={googleVerificationCode.length !== 6}>{googleEmailCodeSent ? 'Verify email code' : 'Verify Google sign-in'}</button>
-              <button type="button" className="ghost" onClick={() => void cancelGoogleLogin()}>Cancel and sign out</button>
-              <details className="login-verification-help">
-                <summary>Don’t have another signed-in device?</summary>
-                <p>Open Arlangame on a device already signed in to this account, then go to Settings to approve this request. If you can’t access one, cancel to stay signed out and use Google account recovery to restore access to a trusted device.</p>
-              </details>
-            </form>}
             {showQrLoginHelp && <div className="qr-login-help" role="status">
               <strong>Log in with a QR code</strong>
               <ol>
                 <li>On a device already signed in, open Settings.</li>
-                <li>Under “Sync your account,” choose “Add another device.”</li>
-                <li>Scan the QR code with this device’s camera and keep this page open.</li>
+                <li>Under â€œSync your account,â€ choose â€œAdd another device.â€</li>
+                <li>Scan the QR code with this deviceâ€™s camera and keep this page open.</li>
                 <li>Approve the request on the signed-in device.</li>
               </ol>
               <p>After scanning, this page will finish signing you in automatically.</p>
-              <button type="button" onClick={() => setShowQrScanner(true)}>Scan with this app’s camera</button>
+              <button type="button" onClick={() => setShowQrScanner(true)}>Scan with this appâ€™s camera</button>
             </div>}
             <p className="auth-divider">or use a local player profile</p>
             <form className="auth-form" onSubmit={handleLogin}>
@@ -3178,12 +3083,12 @@ export default function App() {
               <strong>Log in with a QR code</strong>
               <ol>
                 <li>On a device already signed in, open Settings.</li>
-                <li>Under “Sync your account,” choose “Add another device.”</li>
-                <li>Scan the QR code with this device’s camera and keep this page open.</li>
+                <li>Under â€œSync your account,â€ choose â€œAdd another device.â€</li>
+                <li>Scan the QR code with this deviceâ€™s camera and keep this page open.</li>
                 <li>Approve the request on the signed-in device.</li>
               </ol>
               <p>After scanning, this page will finish signing you in automatically.</p>
-              <button type="button" onClick={() => setShowQrScanner(true)}>Scan with this app’s camera</button>
+              <button type="button" onClick={() => setShowQrScanner(true)}>Scan with this appâ€™s camera</button>
             </div>}
             <p className="auth-divider">{t('createLocalProfile')}</p>
             <form className="auth-form" onSubmit={handleRegister}>
@@ -3451,7 +3356,7 @@ export default function App() {
           </div>
           <div>
             <StatLabel icon={Timer}>Time</StatLabel>
-            <strong>{bossModeEnabled ? formatTimer(timeLeft) : '∞'}</strong>
+            <strong>{bossModeEnabled ? formatTimer(timeLeft) : 'âˆž'}</strong>
           </div>
         </div>
 
@@ -3574,7 +3479,7 @@ export default function App() {
         )}
           </>
         )}
-        <p className="copyright-line">© 2026 Arlan Kim Vladimirovich</p>
+        <p className="copyright-line">Â© 2026 Arlan Kim Vladimirovich</p>
       </section>
     </main>
   );
