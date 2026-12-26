@@ -542,6 +542,16 @@ h2 {
   color: var(--subtle);
 }
 
+.language-mystery { display: grid; gap: 10px; margin: 18px 0; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--panel-soft); }
+.language-mystery .eyebrow { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--accent); }
+.language-mystery h3, .language-mystery-language, .language-mystery-result { margin: 0; }
+.language-mystery-language { font-size: 13px; }
+.language-mystery-choices { display: grid; gap: 8px; }
+.language-mystery-choice { justify-content: flex-start; color: var(--ink); background: var(--panel); border-color: var(--line-strong); text-align: left; }
+.language-mystery-choice--selected { border-color: var(--accent); color: var(--accent); background: var(--accent-focus); }
+.language-mystery-result { padding-top: 4px; font-size: 14px; }
+.language-mystery-result--correct { color: #21804a; }
+
 .start-actions,
 .auth-form,
 .design-editor,

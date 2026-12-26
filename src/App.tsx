@@ -42,6 +42,7 @@ import DeviceSyncPanel from './components/DeviceSyncPanel';
 import DevicePairingSignIn from './components/DevicePairingSignIn';
 import QrCodeScanner from './components/QrCodeScanner';
 import AppReviewForm from './components/AppReviewForm';
+import LanguageMystery from './components/LanguageMystery';
 import LoginVerificationInbox from './components/LoginVerificationInbox';
 import { loadCloudPlayerState, saveCloudPlayerState } from './lib/playerCloudState';
 import AITutor from './components/AITutor';
@@ -2759,6 +2760,7 @@ export default function App() {
               <p>One correct answer is still progress.</p>
               <p>Keep your streak alive and let your XP grow.</p>
             </div>
+            <LanguageMystery />
             <div className="start-actions">
               <button type="button" onClick={startNewQuest}>
                 <ButtonLabel icon={Gamepad2}>Play now</ButtonLabel>
