@@ -60,13 +60,14 @@ export default function DeviceSyncPanel({ userId, onSignIn }: { userId?: string;
     return () => window.clearInterval(timer);
   }, [userId]);
   useEffect(() => {
-    if (!code || !userId || status === 'approved' || status === 'error') return;
+    if (!code || !userId || status === 'error') return;
     const timer = window.setInterval(async () => {
       const { data, error: invokeError } = await supabase.functions.invoke('device-pairing', { body: { action: 'watch', code } });
       if (invokeError) { setError('Pairing code expired. Create a new QR code.'); setStatus('error'); return; }
-      if (data?.status === 'requested') setStatus('requested');
-      if (data?.status === 'approved') setStatus('approved');
-      if (data?.status === 'cancelled' || data?.status === 'consumed') setStatus('idle');
+      if (data?.status === 'requested' && status !== 'approved') setStatus('requested');
+      if (data?.status === 'approved' && status !== 'approved') setStatus('approved');
+      if (data?.status === 'consumed') { await refreshDevices(); setCode(''); setStatus('idle'); }
+      if (data?.status === 'cancelled') { setCode(''); setStatus('idle'); }
     }, 1600);
     return () => window.clearInterval(timer);
   }, [code, status, userId]);
