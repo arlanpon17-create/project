@@ -1866,6 +1866,7 @@ export default function App() {
 
   useEffect(() => {
     let latestSession = 0;
+    let googleVerificationStarted = false;
     async function applyOAuthSession(session: Session | null) {
       const sessionRequest = ++latestSession;
       if (!session) {
@@ -1876,15 +1877,20 @@ export default function App() {
       }
 
       const userId = session.user.id;
-      if (localStorage.getItem(googleLoginIntentKey) === 'true') {
-        localStorage.removeItem(googleLoginIntentKey);
+      const googleIntent = localStorage.getItem(googleLoginIntentKey);
+      if (googleIntent === 'true' || googleIntent === 'starting') {
+        if (googleVerificationStarted) return;
+        googleVerificationStarted = true;
+        localStorage.setItem(googleLoginIntentKey, 'starting');
         const { data, error } = await supabase.functions.invoke('account-login', { body: { action: 'start-google' } });
         if (error || !data?.requestId) {
+          localStorage.removeItem(googleLoginIntentKey);
           setAuthMessage(data?.error || error?.message || 'Could not start Google verification.');
           await supabase.auth.signOut();
           setView('login');
           return;
         }
+        localStorage.removeItem(googleLoginIntentKey);
         localStorage.setItem(googleLoginRequestKey, data.requestId);
         setGoogleVerificationRequestId(data.requestId);
         setGoogleVerificationCode('');
