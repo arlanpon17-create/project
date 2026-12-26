@@ -225,6 +225,8 @@ const guestSettingsKey = 'language-quest-guest-settings';
 const interfaceLanguageKey = 'language-quest-interface-language';
 const tutorialSeenKey = 'language-quest-tutorial-seen';
 const oauthPlayerKey = 'language-quest-oauth-player';
+const googleLoginIntentKey = 'language-quest-google-login-intent';
+const googleLoginRequestKey = 'language-quest-google-login-request';
 const maxHearts = 5;
 const heartRefillMs = 60 * 60 * 1000;
 const defaultLessonQuestionCount = 10;
@@ -1695,6 +1697,8 @@ export default function App() {
   const [authMode, setAuthMode] = useState<'login' | 'register' | null>(null);
   const [loginRequestId, setLoginRequestId] = useState('');
   const [loginVerificationCode, setLoginVerificationCode] = useState('');
+  const [googleVerificationRequestId, setGoogleVerificationRequestId] = useState(() => localStorage.getItem(googleLoginRequestKey) || '');
+  const [googleVerificationCode, setGoogleVerificationCode] = useState('');
   const [showQrLoginHelp, setShowQrLoginHelp] = useState(false);
   const [saveMessage, setSaveMessage] = useState('');
   const [profileImageUrl, setProfileImageUrl] = useState(() => {
@@ -1856,6 +1860,7 @@ export default function App() {
     if (url.searchParams.get('device-login') !== 'google') return;
     url.searchParams.delete('device-login');
     window.history.replaceState({}, '', url);
+    localStorage.setItem(googleLoginIntentKey, 'true');
     void supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin } });
   }, []);
 
@@ -1871,6 +1876,23 @@ export default function App() {
       }
 
       const userId = session.user.id;
+      if (localStorage.getItem(googleLoginIntentKey) === 'true') {
+        localStorage.removeItem(googleLoginIntentKey);
+        const { data, error } = await supabase.functions.invoke('account-login', { body: { action: 'start-google' } });
+        if (error || !data?.requestId) {
+          setAuthMessage(data?.error || error?.message || 'Could not start Google verification.');
+          await supabase.auth.signOut();
+          setView('login');
+          return;
+        }
+        localStorage.setItem(googleLoginRequestKey, data.requestId);
+        setGoogleVerificationRequestId(data.requestId);
+        setGoogleVerificationCode('');
+        setView('login');
+        await supabase.auth.signOut();
+        setAuthMessage('A verification code is waiting on your signed-in device.');
+        return;
+      }
       setCloudReadyUserId('');
       const metadata = session.user.user_metadata;
       const displayName = getProfileText(metadata.full_name) || getProfileText(metadata.name) || session.user.email || 'OAuth player';
@@ -2448,6 +2470,7 @@ export default function App() {
 
   async function signInWithGoogle() {
     setAuthMessage('');
+    localStorage.setItem(googleLoginIntentKey, 'true');
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
@@ -2456,6 +2479,7 @@ export default function App() {
     });
 
     if (error) {
+      localStorage.removeItem(googleLoginIntentKey);
       setAuthMessage(error.message);
     }
   }
@@ -2550,6 +2574,29 @@ export default function App() {
       localStorage.setItem(getOAuthSettingsKey(signInData.user.id), JSON.stringify(localAccount.settings));
       void saveCloudPlayerState(signInData.user.id, { progress: localAccount.progress, settings: localAccount.settings, profile_image_url: localAccount.avatarUrl ?? '' });
     }
+  }
+
+  async function verifyGoogleLogin(event: FormEvent) {
+    event.preventDefault();
+    const { data, error } = await supabase.functions.invoke('account-login', { body: { action: 'verify-google', requestId: googleVerificationRequestId, code: googleVerificationCode } });
+    if (error || !data?.token_hash) { setAuthMessage(data?.error || error?.message || 'That Google verification code did not work.'); return; }
+    const { error: verifyError } = await supabase.auth.verifyOtp({ token_hash: data.token_hash, type: 'magiclink' });
+    if (verifyError) { setAuthMessage(verifyError.message); return; }
+    localStorage.removeItem(googleLoginRequestKey);
+    setGoogleVerificationRequestId('');
+  }
+
+  async function cancelGoogleLogin() {
+    if (googleVerificationRequestId) await supabase.functions.invoke('account-login', { body: { action: 'cancel-google', requestId: googleVerificationRequestId } });
+    localStorage.removeItem(googleLoginIntentKey);
+    localStorage.removeItem(googleLoginRequestKey);
+    setGoogleVerificationRequestId('');
+    setGoogleVerificationCode('');
+    await supabase.auth.signOut();
+    setOauthUserId('');
+    setPlayerName('');
+    setView('login');
+    setAuthMessage('Google sign-in cancelled. You are signed out.');
   }
 
   function logout() {
@@ -3029,6 +3076,14 @@ export default function App() {
             <button className="secondary" type="button" onClick={() => setShowQrScanner(true)}>
               <ButtonLabel icon={QrCode}>Scan QR to log in</ButtonLabel>
             </button>
+            {googleVerificationRequestId && <form className="auth-form" onSubmit={(event) => void verifyGoogleLogin(event)}>
+              <p>A Google sign-in needs approval from a device already signed in.</p>
+              <label>Google verification code
+                <input value={googleVerificationCode} onChange={(event) => setGoogleVerificationCode(event.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required />
+              </label>
+              <button type="submit" disabled={googleVerificationCode.length !== 6}>Verify Google sign-in</button>
+              <button type="button" className="ghost" onClick={() => void cancelGoogleLogin()}>Cancel and sign out</button>
+            </form>}
             {showQrLoginHelp && <div className="qr-login-help" role="status">
               <strong>Log in with a QR code</strong>
               <ol>

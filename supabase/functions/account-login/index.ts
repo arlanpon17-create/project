@@ -34,6 +34,30 @@ Deno.serve(async (request) => {
       if (insertError) throw insertError;
       return json({ requestId: row.id });
     }
+    if (action === 'start-google') {
+      const token = request.headers.get('Authorization')?.replace('Bearer ', '');
+      const { data: authData } = token ? await createClient(url, anon).auth.getUser(token) : { data: { user: null } };
+      if (!authData.user) return json({ error: 'Sign in with Google again to continue.' }, 401);
+      const { data: row, error } = await admin.from('account_login_requests').insert({ user_id: authData.user.id, login_type: 'google' }).select('id').single();
+      if (error) throw error;
+      return json({ requestId: row.id });
+    }
+    if (action === 'cancel-google') {
+      const id = String(body.requestId ?? '');
+      await admin.from('account_login_requests').update({ status: 'cancelled', code_hash: null, token_hash: null }).eq('id', id).eq('login_type', 'google').in('status', ['pending', 'approved']);
+      return json({ status: 'cancelled' });
+    }
+    if (action === 'verify-google') {
+      const id = String(body.requestId ?? '');
+      const code = String(body.code ?? '').replace(/\D/g, '');
+      const { data: row } = await admin.from('account_login_requests').select('status,code_hash,token_hash,expires_at,login_type').eq('id', id).maybeSingle();
+      if (!row || row.login_type !== 'google' || new Date(row.expires_at).getTime() < Date.now()) return json({ error: 'This Google sign-in code expired. Start again.' }, 410);
+      if (row.status !== 'approved' || code.length !== 6 || row.code_hash !== await codeHash(id, code) || !row.token_hash) return json({ error: 'That verification code is not correct.' }, 401);
+      const { data: used, error } = await admin.from('account_login_requests').update({ status: 'used', code_hash: null, token_hash: null }).eq('id', id).eq('status', 'approved').eq('code_hash', row.code_hash).select('id').maybeSingle();
+      if (error) throw error;
+      if (!used) return json({ error: 'This code has already been used.' }, 409);
+      return json({ token_hash: row.token_hash });
+    }
     if (action === 'status' || action === 'verify') {
       const id = String(body.requestId ?? '');
       const { data: row } = await admin.from('account_login_requests').select('status,code_hash,expires_at').eq('id', id).maybeSingle();
@@ -55,8 +79,16 @@ Deno.serve(async (request) => {
     }
     if (action === 'approve') {
       const id = String(body.requestId ?? '');
+      const { data: requestRow } = await admin.from('account_login_requests').select('login_type').eq('id', id).eq('user_id', user.id).eq('status', 'pending').maybeSingle();
+      if (!requestRow) return json({ error: 'This login request expired or was cancelled.' }, 409);
       const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
-      const { error } = await admin.from('account_login_requests').update({ status: 'approved', code_hash: await codeHash(id, code) }).eq('id', id).eq('user_id', user.id).eq('status', 'pending');
+      let tokenHash: string | null = null;
+      if (requestRow.login_type === 'google') {
+        const { data: link, error: linkError } = await admin.auth.admin.generateLink({ type: 'magiclink', email: user.email! });
+        if (linkError || !link.properties.hashed_token) throw linkError ?? new Error('Could not prepare Google sign-in.');
+        tokenHash = link.properties.hashed_token;
+      }
+      const { error } = await admin.from('account_login_requests').update({ status: 'approved', code_hash: await codeHash(id, code), token_hash: tokenHash }).eq('id', id).eq('user_id', user.id).eq('status', 'pending');
       if (error) throw error;
       return json({ code });
     }
