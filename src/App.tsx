@@ -227,6 +227,7 @@ const tutorialSeenKey = 'language-quest-tutorial-seen';
 const oauthPlayerKey = 'language-quest-oauth-player';
 const googleLoginIntentKey = 'language-quest-google-login-intent';
 const googleLoginRequestKey = 'language-quest-google-login-request';
+const googleLoginEmailKey = 'language-quest-google-login-email';
 const maxHearts = 5;
 const heartRefillMs = 60 * 60 * 1000;
 const defaultLessonQuestionCount = 10;
@@ -1698,7 +1699,9 @@ export default function App() {
   const [loginRequestId, setLoginRequestId] = useState('');
   const [loginVerificationCode, setLoginVerificationCode] = useState('');
   const [googleVerificationRequestId, setGoogleVerificationRequestId] = useState(() => localStorage.getItem(googleLoginRequestKey) || '');
+  const [googleVerificationEmail, setGoogleVerificationEmail] = useState(() => localStorage.getItem(googleLoginEmailKey) || '');
   const [googleVerificationCode, setGoogleVerificationCode] = useState('');
+  const [googleEmailCodeSent, setGoogleEmailCodeSent] = useState(false);
   const [showQrLoginHelp, setShowQrLoginHelp] = useState(false);
   const [saveMessage, setSaveMessage] = useState('');
   const [profileImageUrl, setProfileImageUrl] = useState(() => {
@@ -1892,7 +1895,9 @@ export default function App() {
         }
         localStorage.removeItem(googleLoginIntentKey);
         localStorage.setItem(googleLoginRequestKey, data.requestId);
+        if (data.email) localStorage.setItem(googleLoginEmailKey, data.email);
         setGoogleVerificationRequestId(data.requestId);
+        setGoogleVerificationEmail(data.email || '');
         setGoogleVerificationCode('');
         setView('login');
         await supabase.auth.signOut();
@@ -2584,19 +2589,39 @@ export default function App() {
 
   async function verifyGoogleLogin(event: FormEvent) {
     event.preventDefault();
+    if (googleEmailCodeSent && googleVerificationEmail) {
+      const { data, error } = await supabase.auth.verifyOtp({ email: googleVerificationEmail, token: googleVerificationCode, type: 'email' });
+      if (error || !data.user) { setAuthMessage(error?.message || 'That email code did not work.'); return; }
+      await supabase.functions.invoke('account-login', { body: { action: 'cancel-google', requestId: googleVerificationRequestId } });
+      localStorage.removeItem(googleLoginRequestKey);
+      localStorage.removeItem(googleLoginEmailKey);
+      setGoogleVerificationRequestId('');
+      return;
+    }
     const { data, error } = await supabase.functions.invoke('account-login', { body: { action: 'verify-google', requestId: googleVerificationRequestId, code: googleVerificationCode } });
     if (error || !data?.token_hash) { setAuthMessage(data?.error || error?.message || 'That Google verification code did not work.'); return; }
     const { error: verifyError } = await supabase.auth.verifyOtp({ token_hash: data.token_hash, type: 'magiclink' });
     if (verifyError) { setAuthMessage(verifyError.message); return; }
     localStorage.removeItem(googleLoginRequestKey);
+    localStorage.removeItem(googleLoginEmailKey);
     setGoogleVerificationRequestId('');
+  }
+
+  async function sendGoogleEmailCode() {
+    const { data, error } = await supabase.functions.invoke('account-login', { body: { action: 'send-google-email-code', requestId: googleVerificationRequestId } });
+    if (error) { setAuthMessage(data?.error || error.message); return; }
+    setGoogleEmailCodeSent(true);
+    setAuthMessage('A one-time code was sent to the Gmail address for this Google account.');
   }
 
   async function cancelGoogleLogin() {
     if (googleVerificationRequestId) await supabase.functions.invoke('account-login', { body: { action: 'cancel-google', requestId: googleVerificationRequestId } });
     localStorage.removeItem(googleLoginIntentKey);
     localStorage.removeItem(googleLoginRequestKey);
+    localStorage.removeItem(googleLoginEmailKey);
     setGoogleVerificationRequestId('');
+    setGoogleVerificationEmail('');
+    setGoogleEmailCodeSent(false);
     setGoogleVerificationCode('');
     await supabase.auth.signOut();
     setOauthUserId('');
@@ -3084,10 +3109,11 @@ export default function App() {
             </button>
             {googleVerificationRequestId && <form className="auth-form" onSubmit={(event) => void verifyGoogleLogin(event)}>
               <p>A Google sign-in needs approval from a device already signed in.</p>
+              <button type="button" className="secondary" onClick={() => void sendGoogleEmailCode()}>Send code to Gmail instead</button>
               <label>Google verification code
                 <input value={googleVerificationCode} onChange={(event) => setGoogleVerificationCode(event.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required />
               </label>
-              <button type="submit" disabled={googleVerificationCode.length !== 6}>Verify Google sign-in</button>
+              <button type="submit" disabled={googleVerificationCode.length !== 6}>{googleEmailCodeSent ? 'Verify email code' : 'Verify Google sign-in'}</button>
               <button type="button" className="ghost" onClick={() => void cancelGoogleLogin()}>Cancel and sign out</button>
               <details className="login-verification-help">
                 <summary>Don’t have another signed-in device?</summary>

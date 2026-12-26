@@ -40,7 +40,17 @@ Deno.serve(async (request) => {
       if (!authData.user) return json({ error: 'Sign in with Google again to continue.' }, 401);
       const { data: row, error } = await admin.from('account_login_requests').insert({ user_id: authData.user.id, login_type: 'google' }).select('id').single();
       if (error) throw error;
-      return json({ requestId: row.id });
+      return json({ requestId: row.id, email: authData.user.email });
+    }
+    if (action === 'send-google-email-code') {
+      const id = String(body.requestId ?? '');
+      const { data: row } = await admin.from('account_login_requests').select('user_id,status,login_type,expires_at').eq('id', id).maybeSingle();
+      if (!row || row.login_type !== 'google' || !['pending', 'approved'].includes(row.status) || new Date(row.expires_at).getTime() < Date.now()) return json({ error: 'This Google sign-in request expired. Start again.' }, 410);
+      const { data: account, error: accountError } = await admin.auth.admin.getUserById(row.user_id);
+      if (accountError || !account.user?.email) return json({ error: 'No email is available for this Google account.' }, 400);
+      const { error } = await createClient(url, anon).auth.signInWithOtp({ email: account.user.email, options: { shouldCreateUser: false } });
+      if (error) return json({ error: error.message }, 400);
+      return json({ sent: true });
     }
     if (action === 'cancel-google') {
       const id = String(body.requestId ?? '');
