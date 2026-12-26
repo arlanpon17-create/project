@@ -3089,6 +3089,10 @@ export default function App() {
               </label>
               <button type="submit" disabled={googleVerificationCode.length !== 6}>Verify Google sign-in</button>
               <button type="button" className="ghost" onClick={() => void cancelGoogleLogin()}>Cancel and sign out</button>
+              <details className="login-verification-help">
+                <summary>Don’t have another signed-in device?</summary>
+                <p>Open Arlangame on a device already signed in to this account, then go to Settings to approve this request. If you can’t access one, cancel to stay signed out and use Google account recovery to restore access to a trusted device.</p>
+              </details>
             </form>}
             {showQrLoginHelp && <div className="qr-login-help" role="status">
               <strong>Log in with a QR code</strong>

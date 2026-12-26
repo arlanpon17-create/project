@@ -1211,6 +1211,9 @@ h2 {
   font-size: 24px;
   letter-spacing: .12em;
 }
+.login-verification-help { color: var(--muted); font-size: 13px; }
+.login-verification-help summary { cursor: pointer; font-weight: 700; }
+.login-verification-help p { margin: 8px 0 0; }
 
 .text-button {
   min-height: 0;
