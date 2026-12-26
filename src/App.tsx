@@ -2611,7 +2611,11 @@ export default function App() {
     const { data, error } = await supabase.functions.invoke('account-login', { body: { action: 'send-google-email-code', requestId: googleVerificationRequestId } });
     if (error) { setAuthMessage(data?.error || error.message); return; }
     setGoogleEmailCodeSent(true);
-    setAuthMessage('A one-time code was sent to the Gmail address for this Google account.');
+    if (data?.email) {
+      localStorage.setItem(googleLoginEmailKey, data.email);
+      setGoogleVerificationEmail(data.email);
+    }
+    setAuthMessage(data?.email ? `A one-time code was sent to ${data.email}. Check that inbox and its spam folder.` : 'A one-time code was sent. Check the Google account inbox and spam folder.');
   }
 
   async function cancelGoogleLogin() {

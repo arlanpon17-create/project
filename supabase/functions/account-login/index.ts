@@ -50,7 +50,7 @@ Deno.serve(async (request) => {
       if (accountError || !account.user?.email) return json({ error: 'No email is available for this Google account.' }, 400);
       const { error } = await createClient(url, anon).auth.signInWithOtp({ email: account.user.email, options: { shouldCreateUser: false } });
       if (error) return json({ error: error.message }, 400);
-      return json({ sent: true });
+      return json({ sent: true, email: account.user.email });
     }
     if (action === 'cancel-google') {
       const id = String(body.requestId ?? '');
